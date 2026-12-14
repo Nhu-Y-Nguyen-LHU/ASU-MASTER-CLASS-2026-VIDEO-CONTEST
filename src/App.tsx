@@ -374,7 +374,7 @@ export function App() {
               style={{ display: 'inline-flex', alignItems: 'center' }}
             >
               <img
-                src="/pba-lhu-logo.png"
+                src={`${import.meta.env.BASE_URL}pba-lhu-logo.png`}
                 alt={t('headerOrg')}
                 style={{
                   height: 42,
