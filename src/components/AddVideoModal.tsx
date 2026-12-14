@@ -83,7 +83,7 @@ export const AddVideoModal: React.FC<AddVideoModalProps> = ({
           <Select
             options={CONTEST_THEMES.map((theme) => ({
               value: theme.id,
-              label: `${t(`themes.${theme.id}.orderLabel`)}: ${t(`themes.${theme.id}.title`)}`,
+              label: t(`themes.${theme.id}.title`),
             }))}
           />
         </Form.Item>

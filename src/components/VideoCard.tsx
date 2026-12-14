@@ -1,13 +1,12 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Card, Col, Row, Space, Tag, Typography } from 'antd';
+import { Button, Card, Col, Row, Tag, Tooltip, Typography } from 'antd';
 import {
   CrownOutlined,
   DeleteOutlined,
   ExpandOutlined,
   PlayCircleFilled,
   TrophyOutlined,
-  UserOutlined,
 } from '@ant-design/icons';
 import type { ContestVideo, VideoRank } from '../data/contestData';
 import {
@@ -28,43 +27,27 @@ interface VideoCardProps {
   isCustom?: boolean;
 }
 
-const RANK_META: Record<
-  VideoRank,
-  {
-    label: string;
-    tagBg: string;
-    tagText: string;
-    accentColor: string;
-    icon: React.ReactNode;
-  }
+const RANK_STYLE: Record<
+  Exclude<VideoRank, 'participant'>,
+  { bg: string; text: string; accent: string; icon: React.ReactNode }
 > = {
   top1: {
-    label: 'TOP 1 • QUÁN QUÂN',
-    tagBg: '#e1b441',
-    tagText: '#1a1a1a',
-    accentColor: '#e1b441',
+    bg: '#e1b441',
+    text: '#1a1a1a',
+    accent: '#e1b441',
     icon: <CrownOutlined />,
   },
   top2: {
-    label: 'TOP 2 • Á QUÂN',
-    tagBg: '#28509e',
-    tagText: '#ffffff',
-    accentColor: '#28509e',
+    bg: '#28509e',
+    text: '#ffffff',
+    accent: '#28509e',
     icon: <TrophyOutlined />,
   },
   top3: {
-    label: 'TOP 3 • QUÝ QUÂN',
-    tagBg: '#981f46',
-    tagText: '#ffffff',
-    accentColor: '#981f46',
+    bg: '#981f46',
+    text: '#ffffff',
+    accent: '#981f46',
     icon: <TrophyOutlined />,
-  },
-  participant: {
-    label: 'Bài dự thi',
-    tagBg: '#f1f5f9',
-    tagText: '#475569',
-    accentColor: '#e2e8f0',
-    icon: null,
   },
 };
 
@@ -79,9 +62,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({
 }) => {
   const { t } = useTranslation();
   const videoId = extractYouTubeId(video.youtubeUrl);
-  const meta = RANK_META[video.rank];
   const isTop3 = video.rank !== 'participant';
-  const rankLabel = t(`ranks.${video.rank}`);
+  const topStyle = isTop3 ? RANK_STYLE[video.rank as Exclude<VideoRank, 'participant'>] : null;
+  const authorMeta = [video.studentId, video.className].filter(Boolean).join(' • ');
 
   const mediaElement = (
     <div
@@ -114,7 +97,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
           <button
             type="button"
             onClick={() => onPlay?.(video.id)}
-            aria-label={`Phát video ${video.title}`}
+            aria-label={`${t('play')} ${video.title}`}
             style={{
               position: 'absolute',
               top: 0,
@@ -145,7 +128,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: 'rgba(15, 23, 42, 0.24)',
+                backgroundColor: 'rgba(15, 23, 42, 0.22)',
               }}
             >
               <span
@@ -153,7 +136,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 6,
-                  padding: '7px 16px',
+                  padding: '6px 15px',
                   borderRadius: 999,
                   backgroundColor: '#28509e',
                   color: '#ffffff',
@@ -162,7 +145,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                   fontSize: 13,
                 }}
               >
-                <PlayCircleFilled style={{ fontSize: 17, color: '#e1b441' }} />
+                <PlayCircleFilled style={{ fontSize: 16, color: '#e1b441' }} />
                 {t('play')}
               </span>
             </span>
@@ -189,69 +172,101 @@ export const VideoCard: React.FC<VideoCardProps> = ({
   );
 
   const infoElement = (
-    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 8 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 6 }}>
+      {topStyle && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
+            marginBottom: 2,
+          }}
+        >
+          <Tag
+            icon={topStyle.icon}
+            style={{
+              margin: 0,
+              backgroundColor: topStyle.bg,
+              color: topStyle.text,
+              border: 'none',
+              fontWeight: 800,
+              fontSize: 11.5,
+              padding: '2px 10px',
+              borderRadius: 4,
+            }}
+          >
+            {t(`ranks.${video.rank}`)}
+          </Tag>
+          {video.score && (
+            <Text strong style={{ color: '#28509e', fontSize: 12.5 }}>
+              {video.score}
+            </Text>
+          )}
+        </div>
+      )}
+
       <div
         style={{
           display: 'flex',
-          alignItems: 'center',
+          alignItems: 'flex-start',
           justifyContent: 'space-between',
           gap: 8,
-          flexWrap: 'wrap',
         }}
       >
-        <Tag
-          icon={meta.icon}
+        <Title
+          level={featured ? 4 : 5}
           style={{
             margin: 0,
-            backgroundColor: meta.tagBg,
-            color: meta.tagText,
-            border: 'none',
-            fontWeight: isTop3 ? 700 : 600,
-            fontSize: 11.5,
-            padding: '2px 10px',
-            borderRadius: 4,
+            color: '#0f172a',
+            fontWeight: 700,
+            lineHeight: 1.38,
+            flex: 1,
           }}
         >
-          {rankLabel}
-        </Tag>
+          {video.title}
+        </Title>
 
-        {video.score && (
-          <Text strong style={{ color: '#28509e', fontSize: 12.5 }}>
-            {video.score}
-          </Text>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 2, flexShrink: 0 }}>
+          <Tooltip title={t('expand')}>
+            <Button
+              type="text"
+              size="small"
+              icon={<ExpandOutlined />}
+              onClick={() => onExpand?.(video)}
+              style={{ color: '#28509e' }}
+            />
+          </Tooltip>
+          {isCustom && onDelete && (
+            <Tooltip title={t('delete')}>
+              <Button
+                type="text"
+                size="small"
+                danger
+                icon={<DeleteOutlined />}
+                onClick={() => onDelete(video.id)}
+              />
+            </Tooltip>
+          )}
+        </div>
       </div>
 
-      <Title
-        level={featured ? 4 : 5}
-        style={{
-          margin: 0,
-          color: '#1e293b',
-          fontWeight: 700,
-          lineHeight: 1.4,
-        }}
-      >
-        {video.title}
-      </Title>
-
-      <Space size={6} align="center" wrap>
-        <UserOutlined style={{ color: '#28509e', fontSize: 13 }} />
-        <Text strong style={{ color: '#28509e', fontSize: 13 }}>
-          {video.author}
-        </Text>
-        {(video.studentId || video.className) && (
-          <Text type="secondary" style={{ fontSize: 12 }}>
-            • {[video.studentId, video.className].filter(Boolean).join(' - ')}
+      <Text style={{ color: '#28509e', fontWeight: 600, fontSize: 13 }}>
+        {video.author}
+        {authorMeta && (
+          <Text type="secondary" style={{ fontWeight: 400, fontSize: 12 }}>
+            {' '}
+            • {authorMeta}
           </Text>
         )}
-      </Space>
+      </Text>
 
       <Paragraph
-        ellipsis={{ rows: featured ? 4 : 3, expandable: true, symbol: t('seeMore') }}
+        ellipsis={{ rows: featured ? 3 : 2, expandable: true, symbol: t('seeMore') }}
         style={{
-          margin: 0,
+          margin: '2px 0 0',
           color: '#475569',
-          fontSize: featured ? 14 : 13.5,
+          fontSize: featured ? 14 : 13,
           lineHeight: 1.55,
           flex: 1,
         }}
@@ -259,55 +274,13 @@ export const VideoCard: React.FC<VideoCardProps> = ({
         {video.summary}
       </Paragraph>
 
-      {video.awardNote && (
-        <Text strong style={{ color: '#981f46', fontSize: 12.5 }}>
+      {featured && video.awardNote && (
+        <Text strong style={{ color: '#981f46', fontSize: 12.5, marginTop: 4 }}>
           {video.awardNote}
         </Text>
       )}
-
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          paddingTop: 6,
-        }}
-      >
-        <Button
-          type="link"
-          size="small"
-          icon={<ExpandOutlined />}
-          onClick={() => onExpand?.(video)}
-          style={{
-            padding: 0,
-            color: '#28509e',
-            fontWeight: 600,
-          }}
-        >
-          {t('expand')}
-        </Button>
-
-        {isCustom && onDelete && (
-          <Button
-            type="text"
-            size="small"
-            danger
-            icon={<DeleteOutlined />}
-            onClick={() => onDelete(video.id)}
-          >
-            {t('delete')}
-          </Button>
-        )}
-      </div>
     </div>
   );
-
-  const cardBorder =
-    video.rank === 'top1'
-      ? '2px solid #e1b441'
-      : isTop3
-        ? '1px solid #cbd5e1'
-        : '1px solid #e2e8f0';
 
   return (
     <Card
@@ -320,17 +293,22 @@ export const VideoCard: React.FC<VideoCardProps> = ({
         display: 'flex',
         flexDirection: 'column',
         backgroundColor: '#ffffff',
-        border: cardBorder,
+        border:
+          video.rank === 'top1'
+            ? '2px solid #e1b441'
+            : isTop3
+              ? '1px solid #cbd5e1'
+              : '1px solid #e2e8f0',
         borderTop:
           video.rank === 'top2' || video.rank === 'top3'
-            ? `4px solid ${meta.accentColor}`
+            ? `4px solid ${topStyle?.accent}`
             : undefined,
         borderRadius: 10,
         overflow: 'hidden',
       }}
     >
       {featured ? (
-        <Row gutter={[20, 16]} align="middle" style={{ padding: 18 }}>
+        <Row gutter={[24, 16]} align="middle" style={{ padding: 18 }}>
           <Col xs={24} lg={13}>
             {mediaElement}
           </Col>
@@ -341,7 +319,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
       ) : (
         <>
           {mediaElement}
-          <div style={{ padding: 16, display: 'flex', flexDirection: 'column', flex: 1 }}>
+          <div style={{ padding: 14, display: 'flex', flexDirection: 'column', flex: 1 }}>
             {infoElement}
           </div>
         </>

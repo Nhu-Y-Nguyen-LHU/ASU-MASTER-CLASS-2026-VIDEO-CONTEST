@@ -14,19 +14,16 @@ import {
   Select,
   Space,
   Tabs,
-  Tag,
   Typography,
   message,
 } from 'antd';
 import {
-  CalendarOutlined,
   CrownOutlined,
   GlobalOutlined,
   LinkOutlined,
   PlusOutlined,
   SearchOutlined,
   TrophyOutlined,
-  VideoCameraOutlined,
 } from '@ant-design/icons';
 import {
   CONTEST_INFO,
@@ -41,7 +38,7 @@ import { AddVideoModal } from './components/AddVideoModal';
 import { VideoTheaterModal } from './components/VideoTheaterModal';
 
 const { Header, Content, Footer } = Layout;
-const { Title, Paragraph, Text } = Typography;
+const { Title, Text } = Typography;
 
 const STORAGE_KEY = 'asu_vid_contest_custom_videos_v1';
 
@@ -133,11 +130,6 @@ export function App() {
       });
 
     const themeTitle = t(`themes.${theme.id}.title`);
-    const themeSubtitle = t(`themes.${theme.id}.subtitle`);
-    const themeOrderLabel = t(`themes.${theme.id}.orderLabel`);
-    const themeDescription = t(`themes.${theme.id}.description`);
-    const themePart1 = t(`themes.${theme.id}.focusPart1`);
-    const themePart2 = t(`themes.${theme.id}.focusPart2`);
 
     return {
       key: theme.id,
@@ -157,98 +149,28 @@ export function App() {
       ),
       children: (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-          {/* Thông tin chủ đề tối giản */}
-          <div
-            style={{
-              backgroundColor: '#ffffff',
-              border: '1px solid #e2e8f0',
-              borderLeft: '4px solid #28509e',
-              borderRadius: 10,
-              padding: '20px 24px',
-            }}
-          >
-            <Row gutter={[24, 16]} align="middle">
-              <Col xs={24} lg={14}>
-                <Space size={8} wrap style={{ marginBottom: 8 }}>
-                  <Tag
-                    style={{
-                      margin: 0,
-                      backgroundColor: '#28509e',
-                      color: '#ffffff',
-                      border: 'none',
-                      fontWeight: 700,
-                    }}
-                  >
-                    {themeOrderLabel}
-                  </Tag>
-                  <Tag
-                    icon={<CalendarOutlined />}
-                    style={{
-                      margin: 0,
-                      backgroundColor: '#f1f5f9',
-                      color: '#1e293b',
-                      border: 'none',
-                      fontWeight: 600,
-                    }}
-                  >
-                    {theme.period}
-                  </Tag>
-                </Space>
-                <Title level={3} style={{ margin: '0 0 2px', color: '#28509e' }}>
-                  {themeTitle}
-                </Title>
-                <Text style={{ display: 'block', color: '#981f46', fontWeight: 600, marginBottom: 8 }}>
-                  {themeSubtitle}
-                </Text>
-                <Paragraph style={{ margin: 0, color: '#475569' }}>
-                  {themeDescription}
-                </Paragraph>
-              </Col>
-              <Col xs={24} lg={10}>
-                <div style={{ fontSize: 13.5, color: '#334155', lineHeight: 1.65 }}>
-                  <Text strong style={{ color: '#28509e', display: 'block', marginBottom: 4 }}>
-                    {t('contentReq')}
-                  </Text>
-                  <div>• <strong>{t('part1')}:</strong> {themePart1}</div>
-                  <div>• <strong>{t('part2')}:</strong> {themePart2}</div>
-                </div>
-              </Col>
-            </Row>
-          </div>
-
           {/* KHỐI 1: VINH DANH TOP 3 */}
           <section aria-label={`${t('top3Title')} - ${themeTitle}`}>
             <div
               style={{
                 display: 'flex',
-                flexWrap: 'wrap',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: 12,
-                paddingBottom: 12,
+                paddingBottom: 10,
                 marginBottom: 18,
                 borderBottom: '2px solid #e1b441',
               }}
             >
-              <Space size={10} align="center">
-                <TrophyOutlined style={{ fontSize: 22, color: '#e1b441' }} />
-                <Title level={4} style={{ margin: 0, color: '#28509e' }}>
+              <Space size={8} align="center">
+                <TrophyOutlined style={{ fontSize: 20, color: '#e1b441' }} />
+                <Title level={4} style={{ margin: 0, color: '#28509e', fontWeight: 800 }}>
                   {t('top3Title')}
                 </Title>
               </Space>
-              <Tag
-                style={{
-                  margin: 0,
-                  backgroundColor: '#e1b441',
-                  color: '#1a1a1a',
-                  border: 'none',
-                  fontWeight: 700,
-                  padding: '4px 12px',
-                  fontSize: 12.5,
-                }}
-              >
-                {t('top1PrizeTag')}
-              </Tag>
+              <Text type="secondary" style={{ fontSize: 13 }}>
+                {theme.period}
+              </Text>
             </div>
 
             {top3Videos.length > 0 ? (
@@ -275,8 +197,8 @@ export function App() {
             )}
           </section>
 
-          {/* KHỐI 2: CÁC VIDEO THAM DỰ KHÁC */}
-          <section aria-label={`${t('otherVideosTitle', { count: otherVideos.length })} - ${themeTitle}`}>
+          {/* KHỐI 2: CÁC VIDEO THAM DỰ */}
+          <section aria-label={`${t('otherVideosTitle')} - ${themeTitle}`}>
             <div
               style={{
                 display: 'flex',
@@ -284,17 +206,14 @@ export function App() {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: 12,
-                paddingBottom: 12,
+                paddingBottom: 10,
                 marginBottom: 18,
                 borderBottom: '1px solid #e2e8f0',
               }}
             >
-              <Space size={10} align="center">
-                <VideoCameraOutlined style={{ fontSize: 19, color: '#28509e' }} />
-                <Title level={4} style={{ margin: 0, color: '#1e293b' }}>
-                  {t('otherVideosTitle', { count: otherVideos.length })}
-                </Title>
-              </Space>
+              <Title level={4} style={{ margin: 0, color: '#1e293b', fontWeight: 700 }}>
+                {t('otherVideosTitle')} ({otherVideos.length})
+              </Title>
 
               <Input
                 allowClear
@@ -302,7 +221,7 @@ export function App() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 prefix={<SearchOutlined style={{ color: '#64748b' }} />}
                 placeholder={t('searchPlaceholder')}
-                style={{ width: 280, maxWidth: '100%' }}
+                style={{ width: 250, maxWidth: '100%' }}
               />
             </div>
 
@@ -346,19 +265,19 @@ export function App() {
     >
       {contextHolder}
       <Layout style={{ minHeight: '100vh', backgroundColor: '#f8fafc' }}>
-        {/* THANH ĐƠN VỊ TỔ CHỨC */}
+        {/* HEADER TỐI GIẢN */}
         <Header
           style={{
             backgroundColor: '#ffffff',
             borderBottom: '1px solid #e2e8f0',
             height: 'auto',
             lineHeight: 'normal',
-            padding: '12px 24px',
+            padding: '10px 24px',
           }}
         >
           <div
             style={{
-              maxWidth: 1200,
+              maxWidth: 1160,
               margin: '0 auto',
               display: 'flex',
               flexWrap: 'wrap',
@@ -377,7 +296,7 @@ export function App() {
                 src={`${import.meta.env.BASE_URL}pba-lhu-logo.png`}
                 alt={t('headerOrg')}
                 style={{
-                  height: 42,
+                  height: 38,
                   width: 'auto',
                   display: 'block',
                   objectFit: 'contain',
@@ -385,13 +304,13 @@ export function App() {
               />
             </a>
 
-            <Space wrap>
+            <Space wrap size={8}>
               <Select
                 aria-label={t('langLabel')}
                 value={currentLang}
                 onChange={(lng) => void i18n.changeLanguage(lng)}
                 suffixIcon={<GlobalOutlined style={{ color: '#28509e' }} />}
-                style={{ width: 132 }}
+                style={{ width: 122 }}
                 options={[
                   { value: 'vi', label: 'Tiếng Việt' },
                   { value: 'en', label: 'English' },
@@ -402,11 +321,7 @@ export function App() {
                 href={CONTEST_INFO.referenceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{
-                  color: '#28509e',
-                  borderColor: '#cbd5e1',
-                  fontWeight: 600,
-                }}
+                style={{ color: '#28509e', borderColor: '#cbd5e1', fontWeight: 600 }}
               >
                 {t('rulesBtn')}
               </Button>
@@ -427,80 +342,123 @@ export function App() {
           </div>
         </Header>
 
-        {/* BANNER VINH DANH ĐẦU TRANG */}
+        {/* BANNER VINH DANH VỚI BIỂU TƯỢNG PODIUM */}
         <section
           aria-label="Banner vinh danh cuộc thi"
           style={{
             backgroundColor: '#28509e',
             borderBottom: '5px solid #e1b441',
-            padding: '32px 24px',
+            padding: '28px 24px',
           }}
         >
-          <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-            <Space size={8} wrap style={{ marginBottom: 10 }}>
-              <Tag
-                icon={<CrownOutlined />}
+          <div
+            style={{
+              maxWidth: 1160,
+              margin: '0 auto',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 24,
+            }}
+          >
+            <div>
+              <Text
                 style={{
-                  margin: 0,
+                  color: '#e1b441',
+                  fontSize: 12,
+                  fontWeight: 800,
+                  letterSpacing: 1.5,
+                  display: 'block',
+                  marginBottom: 6,
+                }}
+              >
+                {t('eyebrow')}
+              </Text>
+              <Title
+                level={1}
+                style={{
+                  color: '#ffffff',
+                  margin: '0 0 6px',
+                  fontSize: 'clamp(24px, 3vw, 34px)',
+                  fontWeight: 800,
+                  lineHeight: 1.2,
+                }}
+              >
+                {t('bannerTitle')}
+              </Title>
+              <Text style={{ color: '#ffffff', opacity: 0.9, fontSize: 14.5 }}>
+                {t('bannerSub')}
+              </Text>
+            </div>
+
+            {/* Biểu tượng bục vinh danh 2 - 1 - 3 */}
+            <div
+              aria-hidden="true"
+              style={{
+                display: 'flex',
+                alignItems: 'flex-end',
+                gap: 6,
+                height: 74,
+              }}
+            >
+              <div
+                style={{
+                  width: 44,
+                  height: 48,
+                  backgroundColor: '#ffffff',
+                  color: '#28509e',
+                  borderRadius: '6px 6px 0 0',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                  fontSize: 16,
+                }}
+              >
+                2
+              </div>
+              <div
+                style={{
+                  width: 50,
+                  height: 68,
                   backgroundColor: '#e1b441',
                   color: '#1a1a1a',
-                  border: 'none',
+                  borderRadius: '6px 6px 0 0',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   fontWeight: 800,
+                  fontSize: 18,
                 }}
               >
-                {t('goldBadge')}
-              </Tag>
-              <Tag
+                <CrownOutlined style={{ fontSize: 14, marginBottom: 2 }} />
+                1
+              </div>
+              <div
                 style={{
-                  margin: 0,
+                  width: 44,
+                  height: 36,
                   backgroundColor: '#981f46',
                   color: '#ffffff',
-                  border: 'none',
-                  fontWeight: 700,
+                  borderRadius: '6px 6px 0 0',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                  fontSize: 16,
                 }}
               >
-                {t('poweredBy')}
-              </Tag>
-            </Space>
-
-            <Title
-              level={1}
-              style={{
-                color: '#ffffff',
-                margin: '0 0 8px',
-                fontSize: 'clamp(24px, 3.2vw, 36px)',
-                fontWeight: 800,
-                lineHeight: 1.25,
-              }}
-            >
-              {t('bannerTitle')}
-            </Title>
-
-            <Paragraph
-              style={{
-                color: '#ffffff',
-                fontSize: 15,
-                margin: '0 0 14px',
-                maxWidth: 760,
-                opacity: 0.92,
-              }}
-            >
-              {t('bannerDesc')}
-            </Paragraph>
-
-            <Space size={16} wrap style={{ color: '#e1b441', fontSize: 13.5, fontWeight: 600 }}>
-              <span>{t('statsThemes')}</span>
-              <span>•</span>
-              <span>{t('statsVideos', { count: allVideos.length })}</span>
-              <span>•</span>
-              <span>{t('statsTop1')}</span>
-            </Space>
+                3
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* NỘI DUNG CHÍNH: TABS THEO 4 CHỦ ĐỀ */}
-        <Content style={{ padding: '28px 24px 48px' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        {/* NỘI DUNG CHÍNH: 4 TAB CHỦ ĐỀ */}
+        <Content style={{ padding: '24px 24px 48px' }}>
+          <div style={{ maxWidth: 1160, margin: '0 auto' }}>
             <Tabs
               className="contest-tabs"
               activeKey={activeTheme}
@@ -523,15 +481,14 @@ export function App() {
             color: '#ffffff',
             borderTop: '4px solid #e1b441',
             textAlign: 'center',
-            padding: '18px 24px',
+            padding: '16px 24px',
           }}
         >
-          <Text style={{ color: '#ffffff', fontWeight: 600, display: 'block' }}>
+          <Text style={{ color: '#ffffff', fontWeight: 600, fontSize: 13 }}>
             {t('footerSubtitle')}
           </Text>
         </Footer>
 
-        {/* MODAL NHÚNG LINK YOUTUBE */}
         <AddVideoModal
           open={addModalOpen}
           defaultThemeId={activeTheme}
@@ -539,7 +496,6 @@ export function App() {
           onAdd={handleAddVideo}
         />
 
-        {/* MODAL XEM VIDEO MÀN HÌNH LỚN */}
         <VideoTheaterModal
           video={theaterVideo}
           onClose={() => setTheaterVideo(null)}
