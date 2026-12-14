@@ -227,10 +227,11 @@ export function App() {
 
             {otherVideos.length > 0 ? (
               <Row gutter={[20, 20]}>
-                {otherVideos.map((video) => (
+                {otherVideos.map((video, idx) => (
                   <Col key={video.id} xs={24} sm={12} lg={8}>
                     <VideoCard
                       video={video}
+                      indexLabel={`#${String(idx + 1).padStart(2, '0')}`}
                       isPlaying={playingVideoId === video.id}
                       onPlay={setPlayingVideoId}
                       isCustom={customIds.has(video.id)}
@@ -398,56 +399,62 @@ export function App() {
               style={{
                 display: 'flex',
                 alignItems: 'flex-end',
-                gap: 6,
-                height: 74,
+                gap: 8,
+                height: 82,
               }}
             >
               <div
                 style={{
-                  width: 44,
-                  height: 48,
+                  width: 48,
+                  height: 52,
                   backgroundColor: '#ffffff',
                   color: '#28509e',
+                  border: '2px solid #0f172a',
+                  boxShadow: '3px 3px 0 #0f172a',
                   borderRadius: '6px 6px 0 0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontWeight: 800,
-                  fontSize: 16,
+                  fontSize: 17,
                 }}
               >
                 2
               </div>
               <div
                 style={{
-                  width: 50,
-                  height: 68,
+                  width: 56,
+                  height: 76,
                   backgroundColor: '#e1b441',
-                  color: '#1a1a1a',
+                  color: '#0f172a',
+                  border: '2px solid #0f172a',
+                  boxShadow: '4px 4px 0 #0f172a',
                   borderRadius: '6px 6px 0 0',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontWeight: 800,
-                  fontSize: 18,
+                  fontWeight: 900,
+                  fontSize: 20,
                 }}
               >
-                <CrownOutlined style={{ fontSize: 14, marginBottom: 2 }} />
+                <CrownOutlined style={{ fontSize: 15, marginBottom: 2 }} />
                 1
               </div>
               <div
                 style={{
-                  width: 44,
-                  height: 36,
+                  width: 48,
+                  height: 40,
                   backgroundColor: '#981f46',
                   color: '#ffffff',
+                  border: '2px solid #0f172a',
+                  boxShadow: '3px 3px 0 #0f172a',
                   borderRadius: '6px 6px 0 0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontWeight: 800,
-                  fontSize: 16,
+                  fontSize: 17,
                 }}
               >
                 3
