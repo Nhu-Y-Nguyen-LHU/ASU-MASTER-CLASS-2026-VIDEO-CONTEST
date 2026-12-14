@@ -174,14 +174,14 @@ export function App() {
             </div>
 
             {top3Videos.length > 0 ? (
-              <Row gutter={[20, 20]}>
-                {top3Videos.map((video) => {
-                  const isTop1 = video.rank === 'top1';
-                  return (
-                    <Col key={video.id} xs={24} md={isTop1 ? 24 : 12}>
+              <Row gutter={[20, 20]} align="stretch">
+                {top3Videos
+                  .filter((v) => v.rank === 'top1')
+                  .map((video) => (
+                    <Col key={video.id} xs={24} lg={13}>
                       <VideoCard
                         video={video}
-                        featured={isTop1}
+                        featured
                         isPlaying={playingVideoId === video.id}
                         onPlay={setPlayingVideoId}
                         isCustom={customIds.has(video.id)}
@@ -189,8 +189,25 @@ export function App() {
                         onDelete={handleDeleteCustomVideo}
                       />
                     </Col>
-                  );
-                })}
+                  ))}
+
+                <Col xs={24} lg={11}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 18, height: '100%', justifyContent: 'space-between' }}>
+                    {top3Videos
+                      .filter((v) => v.rank !== 'top1')
+                      .map((video) => (
+                        <VideoCard
+                          key={video.id}
+                          video={video}
+                          isPlaying={playingVideoId === video.id}
+                          onPlay={setPlayingVideoId}
+                          isCustom={customIds.has(video.id)}
+                          onExpand={handleOpenTheater}
+                          onDelete={handleDeleteCustomVideo}
+                        />
+                      ))}
+                  </div>
+                </Col>
               </Row>
             ) : (
               <Empty description={t('emptyTop3')} />
@@ -228,7 +245,7 @@ export function App() {
             {otherVideos.length > 0 ? (
               <Row gutter={[20, 20]}>
                 {otherVideos.map((video, idx) => (
-                  <Col key={video.id} xs={24} sm={12} lg={8}>
+                  <Col key={video.id} xs={24} md={12}>
                     <VideoCard
                       video={video}
                       indexLabel={`#${String(idx + 1).padStart(2, '0')}`}
