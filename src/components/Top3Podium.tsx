@@ -189,39 +189,7 @@ export const Top3Podium: React.FC<Top3PodiumProps> = ({
   );
 
   return (
-    <div
-      style={{
-        position: 'relative',
-        overflow: 'hidden',
-        backgroundColor: '#5cb3f6',
-        borderRadius: 16,
-        border: '2.5px solid #28509e',
-        padding: '12px 16px 14px',
-        boxShadow: '0 8px 24px rgba(40, 80, 158, 0.16)',
-      }}
-    >
-      {/* Tia sáng tỏa ra sáng nổi từ sau Top 1 */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1200 340"
-        preserveAspectRatio="none"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
-        }}
-      >
-        <polygon points="600,150 90,0 260,0" fill="#ffffff" opacity="0.24" />
-        <polygon points="600,150 400,0 550,0" fill="#ffffff" opacity="0.28" />
-        <polygon points="600,150 650,0 800,0" fill="#ffffff" opacity="0.28" />
-        <polygon points="600,150 940,0 1110,0" fill="#ffffff" opacity="0.24" />
-        <path d="M0,305 Q320,338 620,326 T1200,308 L1200,340 L0,340 Z" fill="#e1b441" />
-        <path d="M0,318 Q360,342 660,332 T1200,320 L1200,340 L0,340 Z" fill="#981f46" />
-        <path d="M0,328 Q400,342 720,336 T1200,328 L1200,340 L0,340 Z" fill="#28509e" />
-      </svg>
-
+    <div style={{ position: 'relative', paddingTop: 4 }}>
       {/* Bục 3 cột: Top 2 - Top 1 - Top 3 */}
       <div
         style={{

@@ -116,19 +116,6 @@ export function App() {
       .filter((v) => v.rank !== 'participant')
       .sort((a, b) => PODIUM_ORDER[a.rank] - PODIUM_ORDER[b.rank]);
 
-    const normalizedQuery = searchTerm.trim().toLowerCase();
-    const otherVideos = themeVideos
-      .filter((v) => v.rank === 'participant')
-      .filter((v) => {
-        if (!normalizedQuery) return true;
-        return (
-          v.title.toLowerCase().includes(normalizedQuery) ||
-          v.author.toLowerCase().includes(normalizedQuery) ||
-          v.summary.toLowerCase().includes(normalizedQuery) ||
-          (v.studentId?.toLowerCase().includes(normalizedQuery) ?? false)
-        );
-      });
-
     const themeTitle = t(`themes.${theme.id}.title`);
 
     return {
@@ -154,73 +141,38 @@ export function App() {
         </Space>
       ),
       children: (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-          {/* KHỐI 1: SÂN KHẤU VINH DANH TOP 3 HALL OF FAME */}
-          <section aria-label={`${t('top3Title')} - ${themeTitle}`}>
-            {top3Videos.length > 0 ? (
-              <Top3Podium
-                videos={top3Videos}
-                playingVideoId={playingVideoId}
-                onPlay={setPlayingVideoId}
-                onExpand={handleOpenTheater}
-              />
-            ) : (
-              <Empty description={t('emptyTop3')} />
-            )}
-          </section>
-
-          {/* KHỐI 2: CÁC VIDEO THAM DỰ */}
-          <section aria-label={`${t('otherVideosTitle')} - ${themeTitle}`}>
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
-                paddingBottom: 10,
-                marginBottom: 18,
-                borderBottom: '1px solid #e2e8f0',
-              }}
-            >
-              <Title level={4} style={{ margin: 0, color: '#1e293b', fontWeight: 700 }}>
-                {t('otherVideosTitle')} ({otherVideos.length})
-              </Title>
-
-              <Input
-                allowClear
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                prefix={<SearchOutlined style={{ color: '#64748b' }} />}
-                placeholder={t('searchPlaceholder')}
-                style={{ width: 250, maxWidth: '100%' }}
-              />
-            </div>
-
-            {otherVideos.length > 0 ? (
-              <Row gutter={[20, 20]}>
-                {otherVideos.map((video, idx) => (
-                  <Col key={video.id} xs={24} sm={12} lg={8}>
-                    <VideoCard
-                      video={video}
-                      indexLabel={`#${String(idx + 1).padStart(2, '0')}`}
-                      isPlaying={playingVideoId === video.id}
-                      onPlay={setPlayingVideoId}
-                      isCustom={customIds.has(video.id)}
-                      onExpand={handleOpenTheater}
-                      onDelete={handleDeleteCustomVideo}
-                    />
-                  </Col>
-                ))}
-              </Row>
-            ) : (
-              <Empty description={t('emptyOther')} />
-            )}
-          </section>
-        </div>
+        <section aria-label={`${t('top3Title')} - ${themeTitle}`}>
+          {top3Videos.length > 0 ? (
+            <Top3Podium
+              videos={top3Videos}
+              playingVideoId={playingVideoId}
+              onPlay={setPlayingVideoId}
+              onExpand={handleOpenTheater}
+            />
+          ) : (
+            <Empty description={t('emptyTop3')} />
+          )}
+        </section>
       ),
     };
   });
+
+  const activeThemeObj =
+    CONTEST_THEMES.find((th) => th.id === activeTheme) ?? CONTEST_THEMES[0];
+  const activeOtherVideos = useMemo(() => {
+    const normalizedQuery = searchTerm.trim().toLowerCase();
+    return allVideos
+      .filter((v) => v.themeId === activeTheme && v.rank === 'participant')
+      .filter((v) => {
+        if (!normalizedQuery) return true;
+        return (
+          v.title.toLowerCase().includes(normalizedQuery) ||
+          v.author.toLowerCase().includes(normalizedQuery) ||
+          v.summary.toLowerCase().includes(normalizedQuery) ||
+          (v.studentId?.toLowerCase().includes(normalizedQuery) ?? false)
+        );
+      });
+  }, [allVideos, activeTheme, searchTerm]);
 
   return (
     <ConfigProvider
@@ -515,24 +467,74 @@ export function App() {
                 </div>
               </Col>
             </Row>
+            {/* TABS & TOP 3 PODIUM LIỀN MẠCH TRÊN CÙNG SÂN KHẤU XANH */}
+            <div style={{ marginTop: 14 }}>
+              <Tabs
+                className="contest-tabs"
+                activeKey={activeTheme}
+                destroyOnHidden
+                onChange={(key) => {
+                  setPlayingVideoId(null);
+                  setActiveTheme(key as ThemeId);
+                  setSearchTerm('');
+                }}
+                items={tabItems}
+                size="large"
+              />
+            </div>
           </div>
         </section>
 
-        {/* NỘI DUNG CHÍNH: 4 TAB CHỦ ĐỀ */}
-        <Content style={{ padding: '0 24px 48px', marginTop: -22, position: 'relative', zIndex: 3 }}>
+        {/* KHỐI VIDEO THAM DỰ PHÍA DƯỚI */}
+        <Content style={{ padding: '24px 24px 48px', position: 'relative', zIndex: 2 }}>
           <div style={{ maxWidth: 1160, margin: '0 auto' }}>
-            <Tabs
-              className="contest-tabs"
-              activeKey={activeTheme}
-              destroyOnHidden
-              onChange={(key) => {
-                setPlayingVideoId(null);
-                setActiveTheme(key as ThemeId);
-                setSearchTerm('');
-              }}
-              items={tabItems}
-              size="large"
-            />
+            <section aria-label={`${t('otherVideosTitle')} - ${t(`themes.${activeThemeObj.id}.title`)}`}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 12,
+                  paddingBottom: 12,
+                  marginBottom: 20,
+                  borderBottom: '2px solid #dbeafe',
+                }}
+              >
+                <Title level={4} style={{ margin: 0, color: '#28509e', fontWeight: 800 }}>
+                  {t('otherVideosTitle')} ({activeOtherVideos.length})
+                </Title>
+
+                <Input
+                  allowClear
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  prefix={<SearchOutlined style={{ color: '#28509e' }} />}
+                  placeholder={t('searchPlaceholder')}
+                  style={{ width: 260, maxWidth: '100%', borderRadius: 999 }}
+                />
+              </div>
+
+              {activeOtherVideos.length > 0 ? (
+                <Row gutter={[20, 20]}>
+                  {activeOtherVideos.map((video, idx) => (
+                    <Col key={video.id} xs={24} sm={12} lg={8}>
+                      <VideoCard
+                        video={video}
+                        indexLabel={`#${String(idx + 1).padStart(2, '0')}`}
+                        isPlaying={playingVideoId === video.id}
+                        onPlay={setPlayingVideoId}
+                        isCustom={customIds.has(video.id)}
+                        onExpand={handleOpenTheater}
+                        onDelete={handleDeleteCustomVideo}
+                      />
+                    </Col>
+                  ))}
+                </Row>
+              ) : (
+                <Empty description={t('emptyOther')} />
+              )}
+            </section>
           </div>
         </Content>
 

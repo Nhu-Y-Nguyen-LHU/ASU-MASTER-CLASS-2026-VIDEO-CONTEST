@@ -101,7 +101,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
         paddingTop: '54%',
         backgroundColor: '#0f172a',
         overflow: 'hidden',
-        borderBottom: `2px solid ${podium ? podium.borderColor : '#0f172a'}`,
+        borderBottom: '1px solid #dbeafe',
       }}
     >
       {videoId ? (
@@ -155,31 +155,19 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: 'rgba(15, 23, 42, 0.22)',
+                backgroundColor: 'rgba(15, 23, 42, 0.18)',
               }}
             >
-              <span
+              <PlayCircleFilled
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  padding: '5px 14px',
-                  borderRadius: 999,
-                  backgroundColor: video.rank === 'top1' ? '#e1b441' : '#28509e',
-                  color: video.rank === 'top1' ? '#0f172a' : '#ffffff',
-                  border: video.rank === 'top1' ? '2px solid #0f172a' : '2px solid #e1b441',
-                  fontWeight: 800,
-                  fontSize: 12.5,
+                  fontSize: 40,
+                  color: '#28509e',
+                  backgroundColor: '#ffffff',
+                  borderRadius: '50%',
+                  border: '3px solid #ffffff',
+                  boxShadow: '0 0 14px rgba(255,255,255,0.8)',
                 }}
-              >
-                <PlayCircleFilled
-                  style={{
-                    fontSize: 15,
-                    color: video.rank === 'top1' ? '#0f172a' : '#e1b441',
-                  }}
-                />
-                {t('play')}
-              </span>
+              />
             </span>
           </button>
         )
