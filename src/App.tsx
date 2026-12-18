@@ -295,58 +295,62 @@ export function App() {
               pointerEvents: 'none',
             }}
           >
-            {/* Mây trắng mềm */}
-            <circle cx="130" cy="110" r="95" fill="#ffffff" opacity="0.22" />
-            <circle cx="240" cy="80" r="70" fill="#ffffff" opacity="0.18" />
-            <circle cx="620" cy="95" r="110" fill="#ffffff" opacity="0.2" />
-            <circle cx="1050" cy="85" r="95" fill="#ffffff" opacity="0.22" />
-            <circle cx="1340" cy="130" r="105" fill="#ffffff" opacity="0.18" />
+            {/* Mây trắng mềm chuyển động */}
+            <g className="cloud-drift">
+              <circle cx="130" cy="110" r="95" fill="#ffffff" opacity="0.22" />
+              <circle cx="240" cy="80" r="70" fill="#ffffff" opacity="0.18" />
+              <circle cx="620" cy="95" r="110" fill="#ffffff" opacity="0.2" />
+              <circle cx="1050" cy="85" r="95" fill="#ffffff" opacity="0.22" />
+              <circle cx="1340" cy="130" r="105" fill="#ffffff" opacity="0.18" />
+            </g>
 
-            {/* Dải cuộn phim chéo từ dưới trái lên trên phải */}
-            <g opacity="0.32" transform="rotate(-24 1150 140)">
-              <rect x="780" y="60" width="820" height="58" rx="6" fill="#28509e" />
-              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((idx) => (
-                <rect
-                  key={`f1-${idx}`}
-                  x={800 + idx * 66}
-                  y="71"
-                  width="46"
-                  height="36"
-                  rx="4"
-                  fill="#ffffff"
-                  opacity="0.75"
-                />
-              ))}
-            </g>
-            <g opacity="0.22" transform="rotate(-14 1180 230)">
-              <rect x="820" y="195" width="760" height="44" rx="4" fill="#28509e" />
-              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((idx) => (
-                <rect
-                  key={`f2-${idx}`}
-                  x={838 + idx * 66}
-                  y="204"
-                  width="44"
-                  height="26"
-                  rx="3"
-                  fill="#ffffff"
-                  opacity="0.7"
-                />
-              ))}
-            </g>
-            <g opacity="0.2" transform="rotate(-18 140 210)">
-              <rect x="-80" y="185" width="380" height="46" rx="4" fill="#28509e" />
-              {[0, 1, 2, 3, 4].map((idx) => (
-                <rect
-                  key={`f3-${idx}`}
-                  x={-60 + idx * 72}
-                  y="194"
-                  width="48"
-                  height="28"
-                  rx="3"
-                  fill="#ffffff"
-                  opacity="0.75"
-                />
-              ))}
+            {/* Dải cuộn phim chéo chuyển động */}
+            <g className="film-diagonal-float">
+              <g opacity="0.34" transform="rotate(-24 1150 140)">
+                <rect x="780" y="60" width="820" height="58" rx="6" fill="#28509e" />
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((idx) => (
+                  <rect
+                    key={`f1-${idx}`}
+                    x={800 + idx * 66}
+                    y="71"
+                    width="46"
+                    height="36"
+                    rx="4"
+                    fill="#ffffff"
+                    opacity="0.78"
+                  />
+                ))}
+              </g>
+              <g opacity="0.24" transform="rotate(-14 1180 230)">
+                <rect x="820" y="195" width="760" height="44" rx="4" fill="#28509e" />
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((idx) => (
+                  <rect
+                    key={`f2-${idx}`}
+                    x={838 + idx * 66}
+                    y="204"
+                    width="44"
+                    height="26"
+                    rx="3"
+                    fill="#ffffff"
+                    opacity="0.72"
+                  />
+                ))}
+              </g>
+              <g opacity="0.22" transform="rotate(-18 140 210)">
+                <rect x="-80" y="185" width="380" height="46" rx="4" fill="#28509e" />
+                {[0, 1, 2, 3, 4].map((idx) => (
+                  <rect
+                    key={`f3-${idx}`}
+                    x={-60 + idx * 72}
+                    y="194"
+                    width="48"
+                    height="28"
+                    rx="3"
+                    fill="#ffffff"
+                    opacity="0.75"
+                  />
+                ))}
+              </g>
             </g>
 
             {/* Dải sóng vàng - đỏ mận - xanh ở đáy banner */}
@@ -458,33 +462,62 @@ export function App() {
               </div>
             </div>
 
-            {/* HÀNG CHÍNH: SPEAK UP TRONG SUỐT NGHIÊNG TRÁI | HALL OF FAME & VIDEO SHOWCASE CỠ LỚN */}
+            {/* HÀNG CHÍNH: SPEAK UP ĐỘNG NỔI BẬT | HALL OF FAME & VIDEO SHOWCASE 3D ĐỘNG */}
             <Row gutter={[20, 20]} align="middle">
               <Col xs={24} md={7} style={{ display: 'flex', justifyContent: 'center' }}>
-                <img
-                  src={`${import.meta.env.BASE_URL}speak-up.png`}
-                  alt="Speak Up"
-                  className="speakup-tilt"
-                  style={{
-                    maxHeight: 155,
-                    width: 'auto',
-                    maxWidth: '100%',
-                    display: 'block',
-                    objectFit: 'contain',
-                    filter:
-                      'drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 2px #ffffff) drop-shadow(0 6px 0 #1e428a)',
-                  }}
-                />
+                <div style={{ position: 'relative', display: 'inline-block' }}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}speak-up.png`}
+                    alt="Speak Up"
+                    className="speakup-tilt"
+                    style={{
+                      maxHeight: 175,
+                      width: 'auto',
+                      maxWidth: '100%',
+                      display: 'block',
+                      objectFit: 'contain',
+                      filter:
+                        'drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 3px #ffffff) drop-shadow(0 8px 0 #1e428a)',
+                    }}
+                  />
+                  {/* Tia sáng vàng nhấp nháy bên cạnh Speak Up */}
+                  <svg
+                    aria-hidden="true"
+                    className="burst-pulse"
+                    width="36"
+                    height="36"
+                    viewBox="0 0 36 36"
+                    style={{ position: 'absolute', top: -8, right: -12, pointerEvents: 'none' }}
+                  >
+                    <path d="M6,26 L16,10" stroke="#e1b441" strokeWidth="4" strokeLinecap="round" />
+                    <path d="M14,30 L28,18" stroke="#e1b441" strokeWidth="4" strokeLinecap="round" />
+                    <path d="M2,18 L8,6" stroke="#e1b441" strokeWidth="4" strokeLinecap="round" />
+                  </svg>
+                </div>
               </Col>
 
               <Col xs={24} md={17} style={{ textAlign: 'center' }}>
-                <div style={{ display: 'inline-block', position: 'relative' }}>
+                <div className="hall-float" style={{ display: 'inline-block', position: 'relative' }}>
+                  {/* Tia sáng vàng nhấp nháy cạnh chữ HALL OF FAME */}
+                  <svg
+                    aria-hidden="true"
+                    className="burst-pulse"
+                    width="44"
+                    height="44"
+                    viewBox="0 0 44 44"
+                    style={{ position: 'absolute', top: -10, right: -26, pointerEvents: 'none' }}
+                  >
+                    <path d="M8,30 L22,10" stroke="#e1b441" strokeWidth="5" strokeLinecap="round" />
+                    <path d="M16,36 L36,22" stroke="#e1b441" strokeWidth="5" strokeLinecap="round" />
+                    <path d="M4,18 L12,4" stroke="#e1b441" strokeWidth="5" strokeLinecap="round" />
+                  </svg>
+
                   <Title
                     level={1}
                     className="cartoon-title-3d"
                     style={{
                       margin: 0,
-                      fontSize: 'clamp(36px, 5.4vw, 68px)',
+                      fontSize: 'clamp(40px, 5.8vw, 74px)',
                       fontWeight: 800,
                       lineHeight: 1.02,
                       letterSpacing: 0.8,
@@ -501,8 +534,8 @@ export function App() {
                     aria-hidden="true"
                     viewBox="0 0 460 28"
                     style={{
-                      width: '86%',
-                      maxWidth: 480,
+                      width: '88%',
+                      maxWidth: 500,
                       height: 24,
                       display: 'block',
                       margin: '8px auto 0',

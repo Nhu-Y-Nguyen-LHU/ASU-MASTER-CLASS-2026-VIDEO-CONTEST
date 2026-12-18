@@ -180,19 +180,94 @@ h1, h2, h3, h4, h5, .ant-typography h1, .ant-typography h2, .ant-typography h3, 
   animation: filmStripVertical 10s linear infinite;
 }
 
+@keyframes speakupFloat {
+  0%, 100% {
+    transform: rotate(-5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-2deg) translateY(-9px);
+  }
+}
+
+@keyframes hallFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.015);
+  }
+}
+
+@keyframes ampBounce {
+  0%, 100% {
+    transform: scale(1.14) rotate(6deg);
+  }
+  50% {
+    transform: scale(1.24) rotate(-4deg);
+  }
+}
+
+@keyframes burstPulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes cloudDrift {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(18px) translateY(-6px);
+  }
+}
+
+@keyframes filmDiagonalFloat {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-18px, 8px);
+  }
+}
+
 .speakup-tilt {
-  transform: rotate(-5deg);
-  transition: transform 0.25s ease;
+  animation: speakupFloat 3.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 .speakup-tilt:hover {
-  transform: rotate(-1deg) scale(1.04);
+  animation-play-state: paused;
+  transform: rotate(0deg) scale(1.06);
+}
+
+.hall-float {
+  animation: hallFloat 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.burst-pulse {
+  animation: burstPulse 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.cloud-drift {
+  animation: cloudDrift 8s ease-in-out infinite;
+}
+
+.film-diagonal-float {
+  animation: filmDiagonalFloat 7s ease-in-out infinite;
 }
 
 .cartoon-title-3d {
   font-family: 'Baloo 2', sans-serif !important;
   color: #ffffff !important;
-  -webkit-text-stroke: 6px #1e428a;
+  -webkit-text-stroke: 7px #1e428a;
   paint-order: stroke fill;
   text-shadow:
     0 2px 0 #1e428a,
@@ -200,14 +275,14 @@ h1, h2, h3, h4, h5, .ant-typography h1, .ant-typography h2, .ant-typography h3, 
     0 6px 0 #1a3a7a,
     0 8px 0 #15316b,
     0 10px 0 #102654,
-    0 12px 0 #0b1b3d,
-    0 16px 24px rgba(11, 27, 61, 0.45);
+    0 13px 0 #0b1b3d,
+    0 18px 28px rgba(11, 27, 61, 0.5);
 }
 
 .cartoon-amp-3d {
   color: #e1b441;
-  -webkit-text-stroke: 6px #1e428a;
+  -webkit-text-stroke: 7px #1e428a;
   paint-order: stroke fill;
   display: inline-block;
-  transform: scale(1.12) rotate(6deg);
+  animation: ampBounce 2.6s ease-in-out infinite;
 }
