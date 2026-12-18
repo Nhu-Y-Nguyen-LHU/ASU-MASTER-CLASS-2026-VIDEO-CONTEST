@@ -42,9 +42,9 @@ const { Title, Text } = Typography;
 
 const STORAGE_KEY = 'asu_vid_contest_custom_videos_v1';
 
-const RANK_ORDER: Record<VideoRank, number> = {
-  top1: 1,
-  top2: 2,
+const PODIUM_ORDER: Record<VideoRank, number> = {
+  top2: 1,
+  top1: 2,
   top3: 3,
   participant: 4,
 };
@@ -114,7 +114,7 @@ export function App() {
     const themeVideos = allVideos.filter((v) => v.themeId === theme.id);
     const top3Videos = themeVideos
       .filter((v) => v.rank !== 'participant')
-      .sort((a, b) => RANK_ORDER[a.rank] - RANK_ORDER[b.rank]);
+      .sort((a, b) => PODIUM_ORDER[a.rank] - PODIUM_ORDER[b.rank]);
 
     const normalizedQuery = searchTerm.trim().toLowerCase();
     const otherVideos = themeVideos
@@ -155,7 +155,7 @@ export function App() {
       ),
       children: (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-          {/* KHỐI 1: VINH DANH TOP 3 */}
+          {/* KHỐI 1: VINH DANH TOP 3 TRÊN 1 MÀN HÌNH (BỤC 2 - 1 - 3) */}
           <section aria-label={`${t('top3Title')} - ${themeTitle}`}>
             <div
               style={{
@@ -163,13 +163,13 @@ export function App() {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: 12,
-                paddingBottom: 10,
-                marginBottom: 18,
+                paddingBottom: 6,
+                marginBottom: 16,
                 borderBottom: '2px solid #e1b441',
               }}
             >
               <Space size={8} align="center">
-                <TrophyOutlined style={{ fontSize: 20, color: '#e1b441' }} />
+                <TrophyOutlined style={{ fontSize: 19, color: '#e1b441' }} />
                 <Title level={4} style={{ margin: 0, color: '#28509e', fontWeight: 800 }}>
                   {t('top3Title')}
                 </Title>
@@ -180,23 +180,19 @@ export function App() {
             </div>
 
             {top3Videos.length > 0 ? (
-              <Row gutter={[20, 20]}>
-                {top3Videos.map((video) => {
-                  const isTop1 = video.rank === 'top1';
-                  return (
-                    <Col key={video.id} xs={24} md={isTop1 ? 24 : 12}>
-                      <VideoCard
-                        video={video}
-                        featured={isTop1}
-                        isPlaying={playingVideoId === video.id}
-                        onPlay={setPlayingVideoId}
-                        isCustom={customIds.has(video.id)}
-                        onExpand={handleOpenTheater}
-                        onDelete={handleDeleteCustomVideo}
-                      />
-                    </Col>
-                  );
-                })}
+              <Row gutter={[18, 18]} align="stretch">
+                {top3Videos.map((video) => (
+                  <Col key={video.id} xs={24} md={8}>
+                    <VideoCard
+                      video={video}
+                      isPlaying={playingVideoId === video.id}
+                      onPlay={setPlayingVideoId}
+                      isCustom={customIds.has(video.id)}
+                      onExpand={handleOpenTheater}
+                      onDelete={handleDeleteCustomVideo}
+                    />
+                  </Col>
+                ))}
               </Row>
             ) : (
               <Empty description={t('emptyTop3')} />

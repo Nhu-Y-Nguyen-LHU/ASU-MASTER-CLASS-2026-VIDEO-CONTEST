@@ -25,7 +25,7 @@ h1, h2, h3, h4, h5, .ant-typography h1, .ant-typography h2, .ant-typography h3, 
 
 /* Tactile Architectural Tabs */
 .contest-tabs .ant-tabs-nav {
-  margin-bottom: 28px !important;
+  margin-bottom: 16px !important;
   background-color: transparent;
   padding: 0;
 }

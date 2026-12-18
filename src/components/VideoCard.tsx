@@ -1,12 +1,12 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Card, Col, Row, Tag, Tooltip, Typography } from 'antd';
+import { Button, Card, Tooltip, Typography } from 'antd';
 import {
-  CrownOutlined,
+  CrownFilled,
   DeleteOutlined,
   ExpandOutlined,
   PlayCircleFilled,
-  TrophyOutlined,
+  TrophyFilled,
 } from '@ant-design/icons';
 import type { ContestVideo, VideoRank } from '../data/contestData';
 import {
@@ -15,11 +15,10 @@ import {
   getYouTubeThumbnailUrl,
 } from '../utils/youtube';
 
-const { Title, Paragraph, Text } = Typography;
+const { Title, Text } = Typography;
 
 interface VideoCardProps {
   video: ContestVideo;
-  featured?: boolean;
   indexLabel?: string;
   isPlaying?: boolean;
   onPlay?: (id: string) => void;
@@ -28,33 +27,57 @@ interface VideoCardProps {
   isCustom?: boolean;
 }
 
-const RANK_STYLE: Record<
+const PODIUM_CONFIG: Record<
   Exclude<VideoRank, 'participant'>,
-  { bg: string; text: string; num: string; icon: React.ReactNode }
+  {
+    headerBg: string;
+    headerText: string;
+    cardBg: string;
+    titleColor: string;
+    classColor: string;
+    borderColor: string;
+    shadowColor: string;
+    cupColor: string;
+    icon: React.ReactNode;
+  }
 > = {
   top1: {
-    bg: '#e1b441',
-    text: '#0f172a',
-    num: '01',
-    icon: <CrownOutlined />,
+    headerBg: '#e1b441',
+    headerText: '#0f172a',
+    cardBg: '#28509e',
+    titleColor: '#ffffff',
+    classColor: '#e1b441',
+    borderColor: '#e1b441',
+    shadowColor: '#e1b441',
+    cupColor: '#0f172a',
+    icon: <CrownFilled style={{ fontSize: 18 }} />,
   },
   top2: {
-    bg: '#28509e',
-    text: '#ffffff',
-    num: '02',
-    icon: <TrophyOutlined />,
+    headerBg: '#28509e',
+    headerText: '#ffffff',
+    cardBg: '#ffffff',
+    titleColor: '#0f172a',
+    classColor: '#28509e',
+    borderColor: '#0f172a',
+    shadowColor: '#28509e',
+    cupColor: '#e1b441',
+    icon: <TrophyFilled style={{ fontSize: 17 }} />,
   },
   top3: {
-    bg: '#981f46',
-    text: '#ffffff',
-    num: '03',
-    icon: <TrophyOutlined />,
+    headerBg: '#981f46',
+    headerText: '#ffffff',
+    cardBg: '#ffffff',
+    titleColor: '#0f172a',
+    classColor: '#981f46',
+    borderColor: '#0f172a',
+    shadowColor: '#981f46',
+    cupColor: '#e1b441',
+    icon: <TrophyFilled style={{ fontSize: 17 }} />,
   },
 };
 
 export const VideoCard: React.FC<VideoCardProps> = ({
   video,
-  featured = false,
   indexLabel,
   isPlaying = false,
   onPlay,
@@ -65,20 +88,20 @@ export const VideoCard: React.FC<VideoCardProps> = ({
   const { t } = useTranslation();
   const videoId = extractYouTubeId(video.youtubeUrl);
   const isTop3 = video.rank !== 'participant';
-  const topStyle = isTop3 ? RANK_STYLE[video.rank as Exclude<VideoRank, 'participant'>] : null;
-  const authorMeta = [video.studentId, video.className].filter(Boolean).join(' • ');
+  const podium = isTop3
+    ? PODIUM_CONFIG[video.rank as Exclude<VideoRank, 'participant'>]
+    : null;
+  const classLabel = video.className || 'LHU';
 
   const mediaElement = (
     <div
       style={{
         position: 'relative',
         width: '100%',
-        paddingTop: '56.25%',
+        paddingTop: '54%',
         backgroundColor: '#0f172a',
-        borderRadius: featured ? 8 : 0,
         overflow: 'hidden',
-        border: featured ? '2px solid #e1b441' : 'none',
-        borderBottom: featured ? '2px solid #e1b441' : '2px solid #0f172a',
+        borderBottom: `2px solid ${podium ? podium.borderColor : '#0f172a'}`,
       }}
     >
       {videoId ? (
@@ -132,25 +155,28 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: 'rgba(15, 23, 42, 0.24)',
+                backgroundColor: 'rgba(15, 23, 42, 0.22)',
               }}
             >
               <span
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 7,
-                  padding: '7px 16px',
+                  gap: 6,
+                  padding: '5px 14px',
                   borderRadius: 999,
-                  backgroundColor: featured ? '#e1b441' : '#28509e',
-                  color: featured ? '#0f172a' : '#ffffff',
-                  border: featured ? '2px solid #0f172a' : '2px solid #e1b441',
+                  backgroundColor: video.rank === 'top1' ? '#e1b441' : '#28509e',
+                  color: video.rank === 'top1' ? '#0f172a' : '#ffffff',
+                  border: video.rank === 'top1' ? '2px solid #0f172a' : '2px solid #e1b441',
                   fontWeight: 800,
-                  fontSize: 13,
+                  fontSize: 12.5,
                 }}
               >
                 <PlayCircleFilled
-                  style={{ fontSize: 17, color: featured ? '#0f172a' : '#e1b441' }}
+                  style={{
+                    fontSize: 15,
+                    color: video.rank === 'top1' ? '#0f172a' : '#e1b441',
+                  }}
                 />
                 {t('play')}
               </span>
@@ -166,9 +192,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             color: '#ffffff',
-            padding: 16,
+            padding: 12,
             textAlign: 'center',
-            fontSize: 13,
+            fontSize: 12,
           }}
         >
           {t('invalidYoutube')}
@@ -177,235 +203,103 @@ export const VideoCard: React.FC<VideoCardProps> = ({
     </div>
   );
 
-  // TOP 1: DARK BLUE CINEMA STAGE
-  if (featured && topStyle) {
+  // TOP 1, TOP 2, TOP 3 PODIUM CARDS
+  if (podium) {
+    const isTop1 = video.rank === 'top1';
     return (
       <Card
-        className="stage-top1"
-        styles={{ body: { padding: 20, position: 'relative', overflow: 'hidden' } }}
-      >
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            right: 18,
-            bottom: -18,
-            fontSize: 120,
-            fontWeight: 900,
-            lineHeight: 1,
-            color: '#1f4082',
-            userSelect: 'none',
-            pointerEvents: 'none',
-          }}
-        >
-          01
-        </div>
-
-        <Row gutter={[24, 18]} align="middle" style={{ position: 'relative', zIndex: 1 }}>
-          <Col xs={24} lg={13}>
-            {mediaElement}
-          </Col>
-          <Col xs={24} lg={11}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 8,
-                }}
-              >
-                <Tag
-                  icon={topStyle.icon}
-                  style={{
-                    margin: 0,
-                    backgroundColor: '#e1b441',
-                    color: '#0f172a',
-                    border: 'none',
-                    fontWeight: 800,
-                    fontSize: 12,
-                    padding: '3px 12px',
-                    borderRadius: 4,
-                  }}
-                >
-                  {t('ranks.top1')}
-                </Tag>
-                {video.score && (
-                  <Text strong style={{ color: '#e1b441', fontSize: 14 }}>
-                    {video.score}
-                  </Text>
-                )}
-              </div>
-
-              <Title
-                level={3}
-                style={{
-                  margin: 0,
-                  color: '#ffffff',
-                  fontWeight: 800,
-                  lineHeight: 1.3,
-                }}
-              >
-                {video.title}
-              </Title>
-
-              <Text style={{ color: '#e1b441', fontWeight: 700, fontSize: 14 }}>
-                {video.author}
-                {authorMeta && (
-                  <Text style={{ color: '#ffffff', opacity: 0.85, fontWeight: 400, fontSize: 12.5 }}>
-                    {' '}
-                    • {authorMeta}
-                  </Text>
-                )}
-              </Text>
-
-              <Paragraph
-                ellipsis={{ rows: 3, expandable: true, symbol: t('seeMore') }}
-                style={{
-                  margin: 0,
-                  color: '#ffffff',
-                  opacity: 0.92,
-                  fontSize: 14,
-                  lineHeight: 1.6,
-                }}
-              >
-                {video.summary}
-              </Paragraph>
-
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 8,
-                  paddingTop: 6,
-                }}
-              >
-                <Button
-                  size="small"
-                  icon={<ExpandOutlined />}
-                  onClick={() => onExpand?.(video)}
-                  style={{
-                    backgroundColor: '#ffffff',
-                    color: '#28509e',
-                    border: 'none',
-                    fontWeight: 700,
-                  }}
-                >
-                  {t('expand')}
-                </Button>
-                {video.awardNote && (
-                  <Text style={{ color: '#e1b441', fontSize: 12, fontWeight: 600 }}>
-                    {video.awardNote}
-                  </Text>
-                )}
-              </div>
-            </div>
-          </Col>
-        </Row>
-      </Card>
-    );
-  }
-
-  // TOP 2 & TOP 3: PODIUM CARDS
-  if (isTop3 && topStyle) {
-    const podiumClass = video.rank === 'top2' ? 'podium-card podium-card-2' : 'podium-card podium-card-3';
-    return (
-      <Card
-        className={podiumClass}
         styles={{ body: { padding: 0, display: 'flex', flexDirection: 'column', flex: 1 } }}
-        style={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
+        style={{
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          backgroundColor: podium.cardBg,
+          border: `2px solid ${podium.borderColor}`,
+          boxShadow: `5px 5px 0 ${podium.shadowColor}`,
+          borderRadius: 12,
+          overflow: 'hidden',
+          transform: isTop1 ? 'translateY(-6px)' : undefined,
+        }}
       >
+        {/* Thanh Cúp vinh danh nổi bật */}
         <div
           style={{
-            backgroundColor: topStyle.bg,
-            color: topStyle.text,
-            padding: '8px 14px',
+            backgroundColor: podium.headerBg,
+            color: podium.headerText,
+            padding: '7px 12px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             borderBottom: '2px solid #0f172a',
           }}
         >
-          <span style={{ fontWeight: 800, fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            {topStyle.icon}
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 7,
+              fontWeight: 800,
+              fontSize: 13.5,
+            }}
+          >
+            <span style={{ color: podium.cupColor, display: 'inline-flex' }}>
+              {podium.icon}
+            </span>
             {t(`ranks.${video.rank}`)}
           </span>
-          {video.score && (
-            <span style={{ fontWeight: 800, fontSize: 13 }}>{video.score}</span>
-          )}
+
+          <Tooltip title={t('expand')}>
+            <Button
+              type="text"
+              size="small"
+              icon={<ExpandOutlined />}
+              onClick={() => onExpand?.(video)}
+              style={{ color: podium.headerText }}
+            />
+          </Tooltip>
         </div>
 
         {mediaElement}
 
-        <div style={{ padding: 14, display: 'flex', flexDirection: 'column', flex: 1, gap: 6 }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
-            <Title level={5} style={{ margin: 0, color: '#0f172a', fontWeight: 700, lineHeight: 1.38, flex: 1 }}>
-              {video.title}
-            </Title>
-            <Tooltip title={t('expand')}>
-              <Button
-                type="text"
-                size="small"
-                icon={<ExpandOutlined />}
-                onClick={() => onExpand?.(video)}
-                style={{ color: '#28509e', flexShrink: 0 }}
-              />
-            </Tooltip>
-          </div>
-
-          <Text style={{ color: '#28509e', fontWeight: 700, fontSize: 13 }}>
-            {video.author}
-            {authorMeta && (
-              <Text type="secondary" style={{ fontWeight: 400, fontSize: 12 }}>
-                {' '}• {authorMeta}
-              </Text>
-            )}
-          </Text>
-
-          <Paragraph
-            ellipsis={{ rows: 2, expandable: true, symbol: t('seeMore') }}
-            style={{ margin: 0, color: '#475569', fontSize: 13, lineHeight: 1.55, flex: 1 }}
+        {/* Chỉ giữ Tên video & Tên lớp */}
+        <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <Title
+            level={5}
+            ellipsis={{ rows: 2 }}
+            style={{
+              margin: 0,
+              color: podium.titleColor,
+              fontWeight: 800,
+              fontSize: 14.5,
+              lineHeight: 1.32,
+            }}
           >
-            {video.summary}
-          </Paragraph>
+            {video.title}
+          </Title>
+          <Text style={{ color: podium.classColor, fontWeight: 700, fontSize: 12.5 }}>
+            {classLabel}
+          </Text>
         </div>
       </Card>
     );
   }
 
-  // PARTICIPATING VIDEOS: EDITORIAL FILM-FRAME CARDS
+  // PARTICIPATING VIDEOS: CHỈ TÊN VIDEO & TÊN LỚP
   return (
     <Card
       className="film-card"
       styles={{ body: { padding: 0, display: 'flex', flexDirection: 'column', flex: 1 } }}
       style={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
     >
-      <div
-        style={{
-          padding: '6px 12px',
-          backgroundColor: '#ffffff',
-          borderBottom: '2px solid #0f172a',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: 12,
-          fontWeight: 700,
-        }}
-      >
-        <span style={{ color: '#28509e', fontFamily: 'monospace' }}>
-          {indexLabel || 'REEL'}
-        </span>
-        <span style={{ color: '#64748b' }}>
-          {video.className || video.studentId || 'LHU'}
-        </span>
-      </div>
-
       {mediaElement}
 
-      <div style={{ padding: 14, display: 'flex', flexDirection: 'column', flex: 1, gap: 6 }}>
+      <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 6 }}>
-          <Title level={5} style={{ margin: 0, color: '#0f172a', fontWeight: 700, lineHeight: 1.38, flex: 1 }}>
+          <Title
+            level={5}
+            ellipsis={{ rows: 2 }}
+            style={{ margin: 0, color: '#0f172a', fontWeight: 700, fontSize: 14.5, lineHeight: 1.35, flex: 1 }}
+          >
             {video.title}
           </Title>
 
@@ -433,16 +327,10 @@ export const VideoCard: React.FC<VideoCardProps> = ({
           </div>
         </div>
 
-        <Text style={{ color: '#28509e', fontWeight: 600, fontSize: 13 }}>
-          {video.author}
+        <Text style={{ color: '#28509e', fontWeight: 700, fontSize: 12.5 }}>
+          {indexLabel ? `${indexLabel} • ` : ''}
+          {classLabel}
         </Text>
-
-        <Paragraph
-          ellipsis={{ rows: 2, expandable: true, symbol: t('seeMore') }}
-          style={{ margin: 0, color: '#475569', fontSize: 13, lineHeight: 1.55, flex: 1 }}
-        >
-          {video.summary}
-        </Paragraph>
       </div>
     </Card>
   );
