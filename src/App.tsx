@@ -258,7 +258,7 @@ export function App() {
           colorError: '#981f46',
           colorWarning: '#e1b441',
           colorBgBase: '#ffffff',
-          fontFamily: "'Nunito', sans-serif",
+          fontFamily: "'Baloo 2', 'Nunito', sans-serif",
           borderRadius: 10,
         },
       }}
@@ -354,44 +354,120 @@ export function App() {
           </div>
         </Header>
 
-        {/* BANNER VINH DANH LAYOUT 3 CỘT: SPEAK UP | HALL OF FAME | CUỘN PHIM */}
+        {/* BANNER VINH DANH: SPEAK UP | HALL OF FAME & VIDEO SHOWCASE | CUỘN PHIM TỪ TRÊN XUỐNG DƯỚI */}
         <section
           aria-label="Banner vinh danh cuộc thi"
           style={{
+            position: 'relative',
+            overflow: 'hidden',
             backgroundColor: '#28509e',
             borderBottom: '5px solid #e1b441',
-            padding: '24px 24px',
+            padding: '28px 24px',
           }}
         >
-          <div style={{ maxWidth: 1160, margin: '0 auto' }}>
+          {/* Hiệu ứng cuộn phim chạy dọc từ trên xuống dưới nền bên phải */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              right: 28,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 18,
+              pointerEvents: 'none',
+            }}
+          >
+            <svg
+              className="film-reel-spin"
+              width="210"
+              height="210"
+              viewBox="0 0 64 64"
+              fill="none"
+              style={{ opacity: 0.28 }}
+            >
+              <circle cx="32" cy="32" r="29" fill="#1e3f80" stroke="#e1b441" strokeWidth="2.5" />
+              <circle cx="32" cy="32" r="8" fill="#e1b441" />
+              <circle cx="32" cy="13" r="5" fill="#ffffff" />
+              <circle cx="32" cy="51" r="5" fill="#ffffff" />
+              <circle cx="15.5" cy="22.5" r="5" fill="#ffffff" />
+              <circle cx="48.5" cy="41.5" r="5" fill="#ffffff" />
+              <circle cx="15.5" cy="41.5" r="5" fill="#ffffff" />
+              <circle cx="48.5" cy="22.5" r="5" fill="#ffffff" />
+            </svg>
+
+            <div
+              style={{
+                height: '100%',
+                width: 68,
+                backgroundColor: '#0f172a',
+                borderLeft: '4px dashed #e1b441',
+                borderRight: '4px dashed #e1b441',
+                padding: '0 6px',
+                overflow: 'hidden',
+              }}
+            >
+              <div className="film-strip-vertical" style={{ gap: 8, paddingTop: 4 }}>
+                {['01', '02', '03', 'ASU', 'LHU', '01', '02', '03', 'ASU', 'LHU'].map(
+                  (item, i) => (
+                    <span
+                      key={`${item}-${i}`}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '100%',
+                        height: 36,
+                        backgroundColor: i % 2 === 0 ? '#e1b441' : '#981f46',
+                        color: i % 2 === 0 ? '#0f172a' : '#ffffff',
+                        fontFamily: "'Baloo 2', sans-serif",
+                        fontWeight: 800,
+                        fontSize: 13,
+                        borderRadius: 4,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {item}
+                    </span>
+                  )
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div style={{ maxWidth: 1160, margin: '0 auto', position: 'relative', zIndex: 1 }}>
             <Row gutter={[24, 20]} align="middle">
-              {/* CỘT TRÁI: ẢNH SPEAK UP (KHÔNG NỀN, TO HƠN & NGHIÊNG) */}
+              {/* CỘT TRÁI: ẢNH SPEAK UP KHÔNG NỀN, TO & NGHIÊNG */}
               <Col xs={24} md={7} style={{ display: 'flex', justifyContent: 'center' }}>
                 <img
                   src={`${import.meta.env.BASE_URL}speak-up.png`}
                   alt="Speak Up"
                   className="speakup-tilt"
                   style={{
-                    maxHeight: 175,
+                    maxHeight: 135,
                     width: 'auto',
                     maxWidth: '100%',
                     display: 'block',
                     objectFit: 'contain',
+                    filter: 'drop-shadow(0 6px 0 rgba(15, 23, 42, 0.28))',
                   }}
                 />
               </Col>
 
-              {/* CỘT GIỮA: CHỈ DÙNG HALL OF FAME & VIDEO SHOWCASE */}
-              <Col xs={24} md={11} style={{ textAlign: 'center' }}>
+              {/* CỘT GIỮA: CHỮ HOẠT HÌNH MẬP TRÒN */}
+              <Col xs={24} md={12} style={{ textAlign: 'center' }}>
                 <Title
                   level={1}
                   style={{
+                    fontFamily: "'Baloo 2', sans-serif",
                     color: '#ffffff',
                     margin: 0,
-                    fontSize: 'clamp(26px, 3.2vw, 38px)',
-                    fontWeight: 900,
-                    lineHeight: 1.22,
+                    fontSize: 'clamp(28px, 3.6vw, 44px)',
+                    fontWeight: 800,
+                    lineHeight: 1.15,
                     letterSpacing: 0.5,
+                    textShadow: '3px 3px 0 #0f172a',
                   }}
                 >
                   HALL OF FAME{' '}
@@ -400,80 +476,7 @@ export function App() {
                 </Title>
               </Col>
 
-              {/* CỘT PHẢI: HIỆU ỨNG CUỘN PHIM VIDEO */}
-              <Col xs={24} md={6} style={{ display: 'flex', justifyContent: 'center' }}>
-                <div
-                  aria-hidden="true"
-                  style={{
-                    backgroundColor: '#0f172a',
-                    border: '2px solid #e1b441',
-                    boxShadow: '5px 5px 0 #981f46',
-                    borderRadius: 12,
-                    padding: '12px 14px',
-                    width: '100%',
-                    maxWidth: 230,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: 10,
-                    overflow: 'hidden',
-                  }}
-                >
-                  {/* Cuộn phim xoay */}
-                  <svg
-                    className="film-reel-spin"
-                    width="64"
-                    height="64"
-                    viewBox="0 0 64 64"
-                    fill="none"
-                  >
-                    <circle cx="32" cy="32" r="29" fill="#28509e" stroke="#e1b441" strokeWidth="3" />
-                    <circle cx="32" cy="32" r="8" fill="#e1b441" />
-                    <circle cx="32" cy="13" r="5" fill="#ffffff" />
-                    <circle cx="32" cy="51" r="5" fill="#ffffff" />
-                    <circle cx="15.5" cy="22.5" r="5" fill="#ffffff" />
-                    <circle cx="48.5" cy="41.5" r="5" fill="#ffffff" />
-                    <circle cx="15.5" cy="41.5" r="5" fill="#ffffff" />
-                    <circle cx="48.5" cy="22.5" r="5" fill="#ffffff" />
-                  </svg>
-
-                  {/* Dải cuộn phim chạy */}
-                  <div
-                    style={{
-                      width: '100%',
-                      overflow: 'hidden',
-                      borderTop: '2px dashed #e1b441',
-                      borderBottom: '2px dashed #e1b441',
-                      padding: '5px 0',
-                      backgroundColor: '#1e293b',
-                    }}
-                  >
-                    <div className="film-strip-track" style={{ gap: 6 }}>
-                      {['01', '02', '03', 'ASU', 'LHU', '01', '02', '03', 'ASU', 'LHU'].map(
-                        (item, i) => (
-                          <span
-                            key={`${item}-${i}`}
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              minWidth: 34,
-                              height: 22,
-                              backgroundColor: i % 2 === 0 ? '#e1b441' : '#981f46',
-                              color: i % 2 === 0 ? '#0f172a' : '#ffffff',
-                              fontWeight: 800,
-                              fontSize: 10,
-                              borderRadius: 3,
-                            }}
-                          >
-                            {item}
-                          </span>
-                        )
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </Col>
+              <Col xs={0} md={5} />
             </Row>
           </div>
         </section>
