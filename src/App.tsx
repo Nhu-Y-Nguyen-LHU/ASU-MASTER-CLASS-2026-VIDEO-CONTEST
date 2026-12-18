@@ -273,10 +273,10 @@ export function App() {
 
           </svg>
 
-          {/* 3 dải sóng vàng - đỏ mận - xanh dày hơn (~0.5cm) và kéo sâu xuống (~3cm) */}
+          {/* 3 dải sóng vàng - đỏ mận - xanh uốn lượn mềm mại bằng Cubic Bezier */}
           <svg
             aria-hidden="true"
-            viewBox="0 0 1440 150"
+            viewBox="0 0 1440 160"
             preserveAspectRatio="none"
             style={{
               position: 'absolute',
@@ -284,15 +284,15 @@ export function App() {
               right: 0,
               bottom: 0,
               width: '100%',
-              height: 148,
+              height: 152,
               pointerEvents: 'none',
               zIndex: 1,
             }}
           >
-            <path d="M0,10 Q360,72 760,52 T1440,14 L1440,150 L0,150 Z" fill="#e1b441" />
-            <path d="M0,38 Q380,100 780,80 T1440,42 L1440,150 L0,150 Z" fill="#981f46" />
-            <path d="M0,66 Q400,128 800,108 T1440,70 L1440,150 L0,150 Z" fill="#28509e" />
-            <path d="M0,96 Q420,148 820,134 T1440,100 L1440,150 L0,150 Z" fill="#f8fafc" />
+            <path d="M0,18 C420,118 980,96 1440,12 L1440,160 L0,160 Z" fill="#e1b441" />
+            <path d="M0,44 C440,136 990,118 1440,38 L1440,160 L0,160 Z" fill="#981f46" />
+            <path d="M0,72 C460,152 1000,138 1440,66 L1440,160 L0,160 Z" fill="#28509e" />
+            <path d="M0,104 C480,162 1020,154 1440,98 L1440,160 L0,160 Z" fill="#f8fafc" />
           </svg>
 
           <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 2 }}>
