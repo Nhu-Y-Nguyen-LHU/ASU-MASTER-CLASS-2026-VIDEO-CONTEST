@@ -258,8 +258,8 @@ export function App() {
           colorError: '#981f46',
           colorWarning: '#e1b441',
           colorBgBase: '#ffffff',
-          fontFamily: "'Be Vietnam Pro', sans-serif",
-          borderRadius: 8,
+          fontFamily: "'Nunito', sans-serif",
+          borderRadius: 10,
         },
       }}
     >
@@ -365,78 +365,39 @@ export function App() {
         >
           <div style={{ maxWidth: 1160, margin: '0 auto' }}>
             <Row gutter={[24, 20]} align="middle">
-              {/* CỘT TRÁI: ẢNH SPEAK UP */}
-              <Col xs={24} md={6} style={{ display: 'flex', justifyContent: 'center' }}>
-                <div
+              {/* CỘT TRÁI: ẢNH SPEAK UP (KHÔNG NỀN, TO HƠN & NGHIÊNG) */}
+              <Col xs={24} md={7} style={{ display: 'flex', justifyContent: 'center' }}>
+                <img
+                  src={`${import.meta.env.BASE_URL}speak-up.png`}
+                  alt="Speak Up"
+                  className="speakup-tilt"
                   style={{
-                    backgroundColor: '#ffffff',
-                    border: '2px solid #0f172a',
-                    boxShadow: '5px 5px 0 #e1b441',
-                    borderRadius: 12,
-                    padding: 10,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    maxHeight: 175,
+                    width: 'auto',
+                    maxWidth: '100%',
+                    display: 'block',
+                    objectFit: 'contain',
                   }}
-                >
-                  <img
-                    src={`${import.meta.env.BASE_URL}speak-up.png`}
-                    alt="Speak Up"
-                    style={{
-                      maxHeight: 128,
-                      width: 'auto',
-                      maxWidth: '100%',
-                      display: 'block',
-                      objectFit: 'contain',
-                    }}
-                  />
-                </div>
+                />
               </Col>
 
-              {/* CỘT GIỮA: HALL OF FAME */}
-              <Col xs={24} md={12} style={{ textAlign: 'center' }}>
-                <Text
-                  style={{
-                    color: '#e1b441',
-                    fontSize: 12,
-                    fontWeight: 800,
-                    letterSpacing: 1.8,
-                    display: 'block',
-                    marginBottom: 6,
-                  }}
-                >
-                  {t('eyebrow')}
-                </Text>
-                <div
-                  style={{
-                    display: 'inline-block',
-                    backgroundColor: '#e1b441',
-                    color: '#0f172a',
-                    fontWeight: 900,
-                    fontSize: 12,
-                    letterSpacing: 2,
-                    padding: '3px 12px',
-                    borderRadius: 4,
-                    marginBottom: 8,
-                  }}
-                >
-                  HALL OF FAME
-                </div>
+              {/* CỘT GIỮA: CHỈ DÙNG HALL OF FAME & VIDEO SHOWCASE */}
+              <Col xs={24} md={11} style={{ textAlign: 'center' }}>
                 <Title
                   level={1}
                   style={{
                     color: '#ffffff',
-                    margin: '0 0 6px',
-                    fontSize: 'clamp(22px, 2.8vw, 32px)',
-                    fontWeight: 800,
-                    lineHeight: 1.2,
+                    margin: 0,
+                    fontSize: 'clamp(26px, 3.2vw, 38px)',
+                    fontWeight: 900,
+                    lineHeight: 1.22,
+                    letterSpacing: 0.5,
                   }}
                 >
-                  {t('bannerTitle')}
+                  HALL OF FAME{' '}
+                  <span style={{ color: '#e1b441' }}>&amp;</span>{' '}
+                  VIDEO SHOWCASE
                 </Title>
-                <Text style={{ color: '#ffffff', opacity: 0.92, fontSize: 14 }}>
-                  {t('bannerSub')}
-                </Text>
               </Col>
 
               {/* CỘT PHẢI: HIỆU ỨNG CUỘN PHIM VIDEO */}

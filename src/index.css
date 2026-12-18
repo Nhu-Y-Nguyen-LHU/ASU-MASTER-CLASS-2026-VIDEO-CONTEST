@@ -13,7 +13,7 @@
 
 body {
   margin: 0;
-  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--color-surface);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
@@ -165,4 +165,13 @@ body {
   display: flex;
   width: max-content;
   animation: filmStripSlide 9s linear infinite;
+}
+
+.speakup-tilt {
+  transform: rotate(-5deg);
+  transition: transform 0.25s ease;
+}
+
+.speakup-tilt:hover {
+  transform: rotate(-1deg) scale(1.04);
 }
