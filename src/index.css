@@ -136,3 +136,33 @@ body {
   transform: translate(-3px, -3px);
   box-shadow: 6px 6px 0 #28509e !important;
 }
+
+/* Cinema Film Reel & Filmstrip Animation */
+@keyframes spinReel {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes filmStripSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.film-reel-spin {
+  animation: spinReel 10s linear infinite;
+  transform-origin: center;
+}
+
+.film-strip-track {
+  display: flex;
+  width: max-content;
+  animation: filmStripSlide 9s linear infinite;
+}

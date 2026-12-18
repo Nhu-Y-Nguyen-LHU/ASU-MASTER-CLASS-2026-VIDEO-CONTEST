@@ -18,7 +18,6 @@ import {
   message,
 } from 'antd';
 import {
-  CrownOutlined,
   GlobalOutlined,
   LinkOutlined,
   PlusOutlined,
@@ -291,17 +290,29 @@ export function App() {
               href={CONTEST_INFO.referenceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ display: 'inline-flex', alignItems: 'center' }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 14,
+                flexWrap: 'wrap',
+              }}
             >
               <img
-                src={`${import.meta.env.BASE_URL}pba-lhu-logo.png`}
-                alt={t('headerOrg')}
-                style={{
-                  height: 38,
-                  width: 'auto',
-                  display: 'block',
-                  objectFit: 'contain',
-                }}
+                src={`${import.meta.env.BASE_URL}logo-truong.png`}
+                alt="Trường Đại học Lạc Hồng"
+                style={{ height: 42, width: 'auto', display: 'block', objectFit: 'contain' }}
+              />
+              <span style={{ width: 1, height: 28, backgroundColor: '#cbd5e1' }} />
+              <img
+                src={`${import.meta.env.BASE_URL}logo-khoa.png`}
+                alt="Khoa Công nghệ Thông tin"
+                style={{ height: 42, width: 'auto', display: 'block', objectFit: 'contain' }}
+              />
+              <span style={{ width: 1, height: 28, backgroundColor: '#cbd5e1' }} />
+              <img
+                src={`${import.meta.env.BASE_URL}logo-clb.png`}
+                alt="CLB Tiếng Anh Khoa CNTT"
+                style={{ height: 42, width: 'auto', display: 'block', objectFit: 'contain' }}
               />
             </a>
 
@@ -343,123 +354,166 @@ export function App() {
           </div>
         </Header>
 
-        {/* BANNER VINH DANH VỚI BIỂU TƯỢNG PODIUM */}
+        {/* BANNER VINH DANH LAYOUT 3 CỘT: SPEAK UP | HALL OF FAME | CUỘN PHIM */}
         <section
           aria-label="Banner vinh danh cuộc thi"
           style={{
             backgroundColor: '#28509e',
             borderBottom: '5px solid #e1b441',
-            padding: '28px 24px',
+            padding: '24px 24px',
           }}
         >
-          <div
-            style={{
-              maxWidth: 1160,
-              margin: '0 auto',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 24,
-            }}
-          >
-            <div>
-              <Text
-                style={{
-                  color: '#e1b441',
-                  fontSize: 12,
-                  fontWeight: 800,
-                  letterSpacing: 1.5,
-                  display: 'block',
-                  marginBottom: 6,
-                }}
-              >
-                {t('eyebrow')}
-              </Text>
-              <Title
-                level={1}
-                style={{
-                  color: '#ffffff',
-                  margin: '0 0 6px',
-                  fontSize: 'clamp(24px, 3vw, 34px)',
-                  fontWeight: 800,
-                  lineHeight: 1.2,
-                }}
-              >
-                {t('bannerTitle')}
-              </Title>
-              <Text style={{ color: '#ffffff', opacity: 0.9, fontSize: 14.5 }}>
-                {t('bannerSub')}
-              </Text>
-            </div>
+          <div style={{ maxWidth: 1160, margin: '0 auto' }}>
+            <Row gutter={[24, 20]} align="middle">
+              {/* CỘT TRÁI: ẢNH SPEAK UP */}
+              <Col xs={24} md={6} style={{ display: 'flex', justifyContent: 'center' }}>
+                <div
+                  style={{
+                    backgroundColor: '#ffffff',
+                    border: '2px solid #0f172a',
+                    boxShadow: '5px 5px 0 #e1b441',
+                    borderRadius: 12,
+                    padding: 10,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <img
+                    src={`${import.meta.env.BASE_URL}speak-up.png`}
+                    alt="Speak Up"
+                    style={{
+                      maxHeight: 128,
+                      width: 'auto',
+                      maxWidth: '100%',
+                      display: 'block',
+                      objectFit: 'contain',
+                    }}
+                  />
+                </div>
+              </Col>
 
-            {/* Biểu tượng bục vinh danh 2 - 1 - 3 */}
-            <div
-              aria-hidden="true"
-              style={{
-                display: 'flex',
-                alignItems: 'flex-end',
-                gap: 8,
-                height: 82,
-              }}
-            >
-              <div
-                style={{
-                  width: 48,
-                  height: 52,
-                  backgroundColor: '#ffffff',
-                  color: '#28509e',
-                  border: '2px solid #0f172a',
-                  boxShadow: '3px 3px 0 #0f172a',
-                  borderRadius: '6px 6px 0 0',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 800,
-                  fontSize: 17,
-                }}
-              >
-                2
-              </div>
-              <div
-                style={{
-                  width: 56,
-                  height: 76,
-                  backgroundColor: '#e1b441',
-                  color: '#0f172a',
-                  border: '2px solid #0f172a',
-                  boxShadow: '4px 4px 0 #0f172a',
-                  borderRadius: '6px 6px 0 0',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 900,
-                  fontSize: 20,
-                }}
-              >
-                <CrownOutlined style={{ fontSize: 15, marginBottom: 2 }} />
-                1
-              </div>
-              <div
-                style={{
-                  width: 48,
-                  height: 40,
-                  backgroundColor: '#981f46',
-                  color: '#ffffff',
-                  border: '2px solid #0f172a',
-                  boxShadow: '3px 3px 0 #0f172a',
-                  borderRadius: '6px 6px 0 0',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 800,
-                  fontSize: 17,
-                }}
-              >
-                3
-              </div>
-            </div>
+              {/* CỘT GIỮA: HALL OF FAME */}
+              <Col xs={24} md={12} style={{ textAlign: 'center' }}>
+                <Text
+                  style={{
+                    color: '#e1b441',
+                    fontSize: 12,
+                    fontWeight: 800,
+                    letterSpacing: 1.8,
+                    display: 'block',
+                    marginBottom: 6,
+                  }}
+                >
+                  {t('eyebrow')}
+                </Text>
+                <div
+                  style={{
+                    display: 'inline-block',
+                    backgroundColor: '#e1b441',
+                    color: '#0f172a',
+                    fontWeight: 900,
+                    fontSize: 12,
+                    letterSpacing: 2,
+                    padding: '3px 12px',
+                    borderRadius: 4,
+                    marginBottom: 8,
+                  }}
+                >
+                  HALL OF FAME
+                </div>
+                <Title
+                  level={1}
+                  style={{
+                    color: '#ffffff',
+                    margin: '0 0 6px',
+                    fontSize: 'clamp(22px, 2.8vw, 32px)',
+                    fontWeight: 800,
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {t('bannerTitle')}
+                </Title>
+                <Text style={{ color: '#ffffff', opacity: 0.92, fontSize: 14 }}>
+                  {t('bannerSub')}
+                </Text>
+              </Col>
+
+              {/* CỘT PHẢI: HIỆU ỨNG CUỘN PHIM VIDEO */}
+              <Col xs={24} md={6} style={{ display: 'flex', justifyContent: 'center' }}>
+                <div
+                  aria-hidden="true"
+                  style={{
+                    backgroundColor: '#0f172a',
+                    border: '2px solid #e1b441',
+                    boxShadow: '5px 5px 0 #981f46',
+                    borderRadius: 12,
+                    padding: '12px 14px',
+                    width: '100%',
+                    maxWidth: 230,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 10,
+                    overflow: 'hidden',
+                  }}
+                >
+                  {/* Cuộn phim xoay */}
+                  <svg
+                    className="film-reel-spin"
+                    width="64"
+                    height="64"
+                    viewBox="0 0 64 64"
+                    fill="none"
+                  >
+                    <circle cx="32" cy="32" r="29" fill="#28509e" stroke="#e1b441" strokeWidth="3" />
+                    <circle cx="32" cy="32" r="8" fill="#e1b441" />
+                    <circle cx="32" cy="13" r="5" fill="#ffffff" />
+                    <circle cx="32" cy="51" r="5" fill="#ffffff" />
+                    <circle cx="15.5" cy="22.5" r="5" fill="#ffffff" />
+                    <circle cx="48.5" cy="41.5" r="5" fill="#ffffff" />
+                    <circle cx="15.5" cy="41.5" r="5" fill="#ffffff" />
+                    <circle cx="48.5" cy="22.5" r="5" fill="#ffffff" />
+                  </svg>
+
+                  {/* Dải cuộn phim chạy */}
+                  <div
+                    style={{
+                      width: '100%',
+                      overflow: 'hidden',
+                      borderTop: '2px dashed #e1b441',
+                      borderBottom: '2px dashed #e1b441',
+                      padding: '5px 0',
+                      backgroundColor: '#1e293b',
+                    }}
+                  >
+                    <div className="film-strip-track" style={{ gap: 6 }}>
+                      {['01', '02', '03', 'ASU', 'LHU', '01', '02', '03', 'ASU', 'LHU'].map(
+                        (item, i) => (
+                          <span
+                            key={`${item}-${i}`}
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              minWidth: 34,
+                              height: 22,
+                              backgroundColor: i % 2 === 0 ? '#e1b441' : '#981f46',
+                              color: i % 2 === 0 ? '#0f172a' : '#ffffff',
+                              fontWeight: 800,
+                              fontSize: 10,
+                              borderRadius: 3,
+                            }}
+                          >
+                            {item}
+                          </span>
+                        )
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </Col>
+            </Row>
           </div>
         </section>
 
