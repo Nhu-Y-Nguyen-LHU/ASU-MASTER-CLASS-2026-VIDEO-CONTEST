@@ -197,7 +197,7 @@ export function App() {
             position: 'relative',
             overflow: 'hidden',
             backgroundColor: '#5cb3f6',
-            padding: '12px 24px 44px',
+            padding: '12px 24px 128px',
           }}
         >
           {/* Mây trắng & dải cuộn phim chéo + dải sóng vàng/đỏ/xanh */}
@@ -273,10 +273,10 @@ export function App() {
 
           </svg>
 
-          {/* 3 dải sóng vàng - đỏ mận - xanh trải rộng hết màn hình desktop ở đáy */}
+          {/* 3 dải sóng vàng - đỏ mận - xanh dày hơn (~0.5cm) và kéo sâu xuống (~3cm) */}
           <svg
             aria-hidden="true"
-            viewBox="0 0 1440 80"
+            viewBox="0 0 1440 150"
             preserveAspectRatio="none"
             style={{
               position: 'absolute',
@@ -284,15 +284,15 @@ export function App() {
               right: 0,
               bottom: 0,
               width: '100%',
-              height: 64,
+              height: 148,
               pointerEvents: 'none',
               zIndex: 1,
             }}
           >
-            <path d="M0,10 Q360,54 760,40 T1440,14 L1440,80 L0,80 Z" fill="#e1b441" />
-            <path d="M0,26 Q380,64 780,50 T1440,28 L1440,80 L0,80 Z" fill="#981f46" />
-            <path d="M0,42 Q400,72 800,60 T1440,42 L1440,80 L0,80 Z" fill="#28509e" />
-            <path d="M0,62 Q420,78 820,70 T1440,60 L1440,80 L0,80 Z" fill="#f8fafc" />
+            <path d="M0,10 Q360,72 760,52 T1440,14 L1440,150 L0,150 Z" fill="#e1b441" />
+            <path d="M0,38 Q380,100 780,80 T1440,42 L1440,150 L0,150 Z" fill="#981f46" />
+            <path d="M0,66 Q400,128 800,108 T1440,70 L1440,150 L0,150 Z" fill="#28509e" />
+            <path d="M0,96 Q420,148 820,134 T1440,100 L1440,150 L0,150 Z" fill="#f8fafc" />
           </svg>
 
           <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 2 }}>
