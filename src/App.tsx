@@ -21,6 +21,7 @@ import {
   GlobalOutlined,
   LinkOutlined,
   PlusOutlined,
+  RightCircleFilled,
   SearchOutlined,
   TrophyOutlined,
 } from '@ant-design/icons';
@@ -36,7 +37,7 @@ import { VideoCard } from './components/VideoCard';
 import { AddVideoModal } from './components/AddVideoModal';
 import { VideoTheaterModal } from './components/VideoTheaterModal';
 
-const { Header, Content, Footer } = Layout;
+const { Content, Footer } = Layout;
 const { Title, Text } = Typography;
 
 const STORAGE_KEY = 'asu_vid_contest_custom_videos_v1';
@@ -133,15 +134,21 @@ export function App() {
     return {
       key: theme.id,
       label: (
-        <Space size={6}>
+        <Space size={8} align="center">
           <span>{themeTitle}</span>
           <Badge
             count={themeVideos.length}
             style={{
-              backgroundColor: activeTheme === theme.id ? '#e1b441' : '#28509e',
-              color: activeTheme === theme.id ? '#1a1a1a' : '#ffffff',
-              fontWeight: 700,
+              backgroundColor: activeTheme === theme.id ? '#e1b441' : '#e2e8f0',
+              color: activeTheme === theme.id ? '#1a1a1a' : '#28509e',
+              fontWeight: 800,
               boxShadow: 'none',
+            }}
+          />
+          <RightCircleFilled
+            style={{
+              fontSize: 16,
+              color: activeTheme === theme.id ? '#e1b441' : '#28509e',
             }}
           />
         </Space>
@@ -265,224 +272,268 @@ export function App() {
     >
       {contextHolder}
       <Layout style={{ minHeight: '100vh', backgroundColor: '#f8fafc' }}>
-        {/* HEADER TỐI GIẢN */}
-        <Header
-          style={{
-            backgroundColor: '#ffffff',
-            borderBottom: '1px solid #e2e8f0',
-            height: 'auto',
-            lineHeight: 'normal',
-            padding: '10px 24px',
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 1160,
-              margin: '0 auto',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 12,
-            }}
-          >
-            <a
-              href={CONTEST_INFO.referenceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 14,
-                flexWrap: 'wrap',
-              }}
-            >
-              <img
-                src={`${import.meta.env.BASE_URL}logo-truong.png`}
-                alt="Trường Đại học Lạc Hồng"
-                style={{ height: 42, width: 'auto', display: 'block', objectFit: 'contain' }}
-              />
-              <span style={{ width: 1, height: 28, backgroundColor: '#cbd5e1' }} />
-              <img
-                src={`${import.meta.env.BASE_URL}logo-khoa.png`}
-                alt="Khoa Công nghệ Thông tin"
-                style={{ height: 42, width: 'auto', display: 'block', objectFit: 'contain' }}
-              />
-              <span style={{ width: 1, height: 28, backgroundColor: '#cbd5e1' }} />
-              <img
-                src={`${import.meta.env.BASE_URL}logo-clb.png`}
-                alt="CLB Tiếng Anh Khoa CNTT"
-                style={{ height: 42, width: 'auto', display: 'block', objectFit: 'contain' }}
-              />
-            </a>
-
-            <Space wrap size={8}>
-              <Select
-                aria-label={t('langLabel')}
-                value={currentLang}
-                onChange={(lng) => void i18n.changeLanguage(lng)}
-                suffixIcon={<GlobalOutlined style={{ color: '#28509e' }} />}
-                style={{ width: 122 }}
-                options={[
-                  { value: 'vi', label: 'Tiếng Việt' },
-                  { value: 'en', label: 'English' },
-                ]}
-              />
-              <Button
-                icon={<LinkOutlined />}
-                href={CONTEST_INFO.referenceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: '#28509e', borderColor: '#cbd5e1', fontWeight: 600 }}
-              >
-                {t('rulesBtn')}
-              </Button>
-              <Button
-                type="primary"
-                icon={<PlusOutlined />}
-                onClick={() => setAddModalOpen(true)}
-                style={{
-                  backgroundColor: '#e1b441',
-                  borderColor: '#e1b441',
-                  color: '#1a1a1a',
-                  fontWeight: 700,
-                }}
-              >
-                {t('embedBtn')}
-              </Button>
-            </Space>
-          </div>
-        </Header>
-
-        {/* BANNER VINH DANH: SPEAK UP | HALL OF FAME & VIDEO SHOWCASE | CUỘN PHIM TỪ TRÊN XUỐNG DƯỚI */}
+        {/* UNIFIED SKY-BLUE HERO HEADER (NHƯ ẢNH MẪU) */}
         <section
-          aria-label="Banner vinh danh cuộc thi"
+          aria-label="Header vinh danh cuộc thi"
           style={{
             position: 'relative',
             overflow: 'hidden',
-            backgroundColor: '#28509e',
-            borderBottom: '5px solid #e1b441',
-            padding: '28px 24px',
+            backgroundColor: '#5cb3f6',
+            padding: '18px 24px 68px',
           }}
         >
-          {/* Hiệu ứng cuộn phim chạy dọc từ trên xuống dưới nền bên phải */}
-          <div
+          {/* Mây trắng & dải cuộn phim chéo + dải sóng vàng/đỏ/xanh */}
+          <svg
             aria-hidden="true"
+            viewBox="0 0 1440 360"
+            preserveAspectRatio="none"
             style={{
               position: 'absolute',
-              top: 0,
-              bottom: 0,
-              right: 28,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 18,
+              inset: 0,
+              width: '100%',
+              height: '100%',
               pointerEvents: 'none',
             }}
           >
-            <svg
-              className="film-reel-spin"
-              width="210"
-              height="210"
-              viewBox="0 0 64 64"
-              fill="none"
-              style={{ opacity: 0.28 }}
-            >
-              <circle cx="32" cy="32" r="29" fill="#1e3f80" stroke="#e1b441" strokeWidth="2.5" />
-              <circle cx="32" cy="32" r="8" fill="#e1b441" />
-              <circle cx="32" cy="13" r="5" fill="#ffffff" />
-              <circle cx="32" cy="51" r="5" fill="#ffffff" />
-              <circle cx="15.5" cy="22.5" r="5" fill="#ffffff" />
-              <circle cx="48.5" cy="41.5" r="5" fill="#ffffff" />
-              <circle cx="15.5" cy="41.5" r="5" fill="#ffffff" />
-              <circle cx="48.5" cy="22.5" r="5" fill="#ffffff" />
-            </svg>
+            {/* Mây trắng mềm */}
+            <circle cx="130" cy="110" r="95" fill="#ffffff" opacity="0.22" />
+            <circle cx="240" cy="80" r="70" fill="#ffffff" opacity="0.18" />
+            <circle cx="620" cy="95" r="110" fill="#ffffff" opacity="0.2" />
+            <circle cx="1050" cy="85" r="95" fill="#ffffff" opacity="0.22" />
+            <circle cx="1340" cy="130" r="105" fill="#ffffff" opacity="0.18" />
 
+            {/* Dải cuộn phim chéo từ dưới trái lên trên phải */}
+            <g opacity="0.32" transform="rotate(-24 1150 140)">
+              <rect x="780" y="60" width="820" height="58" rx="6" fill="#28509e" />
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((idx) => (
+                <rect
+                  key={`f1-${idx}`}
+                  x={800 + idx * 66}
+                  y="71"
+                  width="46"
+                  height="36"
+                  rx="4"
+                  fill="#ffffff"
+                  opacity="0.75"
+                />
+              ))}
+            </g>
+            <g opacity="0.22" transform="rotate(-14 1180 230)">
+              <rect x="820" y="195" width="760" height="44" rx="4" fill="#28509e" />
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((idx) => (
+                <rect
+                  key={`f2-${idx}`}
+                  x={838 + idx * 66}
+                  y="204"
+                  width="44"
+                  height="26"
+                  rx="3"
+                  fill="#ffffff"
+                  opacity="0.7"
+                />
+              ))}
+            </g>
+            <g opacity="0.2" transform="rotate(-18 140 210)">
+              <rect x="-80" y="185" width="380" height="46" rx="4" fill="#28509e" />
+              {[0, 1, 2, 3, 4].map((idx) => (
+                <rect
+                  key={`f3-${idx}`}
+                  x={-60 + idx * 72}
+                  y="194"
+                  width="48"
+                  height="28"
+                  rx="3"
+                  fill="#ffffff"
+                  opacity="0.75"
+                />
+              ))}
+            </g>
+
+            {/* Dải sóng vàng - đỏ mận - xanh ở đáy banner */}
+            <path d="M0,260 Q360,335 760,320 T1440,285 L1440,360 L0,360 Z" fill="#e1b441" />
+            <path d="M0,282 Q380,348 790,330 T1440,305 L1440,360 L0,360 Z" fill="#981f46" />
+            <path d="M0,305 Q400,358 820,340 T1440,322 L1440,360 L0,360 Z" fill="#28509e" />
+            <path d="M0,336 Q420,360 860,350 T1440,342 L1440,360 L0,360 Z" fill="#f8fafc" />
+          </svg>
+
+          <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 2 }}>
+            {/* HÀNG TRÊN: 2 VIÊN THUỐC TRẮNG NỔI (3 LOGO TRÁI | NGÔN NGỮ + THỂ LỆ + NHÚNG VIDEO PHẢI) */}
             <div
               style={{
-                height: '100%',
-                width: 68,
-                backgroundColor: '#0f172a',
-                borderLeft: '4px dashed #e1b441',
-                borderRight: '4px dashed #e1b441',
-                padding: '0 6px',
-                overflow: 'hidden',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 12,
+                marginBottom: 24,
               }}
             >
-              <div className="film-strip-vertical" style={{ gap: 8, paddingTop: 4 }}>
-                {['01', '02', '03', 'ASU', 'LHU', '01', '02', '03', 'ASU', 'LHU'].map(
-                  (item, i) => (
-                    <span
-                      key={`${item}-${i}`}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '100%',
-                        height: 36,
-                        backgroundColor: i % 2 === 0 ? '#e1b441' : '#981f46',
-                        color: i % 2 === 0 ? '#0f172a' : '#ffffff',
-                        fontFamily: "'Baloo 2', sans-serif",
-                        fontWeight: 800,
-                        fontSize: 13,
-                        borderRadius: 4,
-                        flexShrink: 0,
-                      }}
-                    >
-                      {item}
-                    </span>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div style={{ maxWidth: 1160, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-            <Row gutter={[24, 20]} align="middle">
-              {/* CỘT TRÁI: ẢNH SPEAK UP KHÔNG NỀN, TO & NGHIÊNG */}
-              <Col xs={24} md={7} style={{ display: 'flex', justifyContent: 'center' }}>
+              {/* Pill 3 Logo */}
+              <a
+                href={CONTEST_INFO.referenceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 12,
+                  backgroundColor: '#ffffff',
+                  padding: '8px 18px',
+                  borderRadius: 999,
+                  boxShadow: '0 4px 14px rgba(15, 35, 80, 0.14)',
+                  flexWrap: 'wrap',
+                }}
+              >
                 <img
-                  src={`${import.meta.env.BASE_URL}speak-up.png`}
-                  alt="Speak Up"
-                  className="speakup-tilt"
-                  style={{
-                    maxHeight: 135,
-                    width: 'auto',
-                    maxWidth: '100%',
-                    display: 'block',
-                    objectFit: 'contain',
-                    filter: 'drop-shadow(0 6px 0 rgba(15, 23, 42, 0.28))',
-                  }}
+                  src={`${import.meta.env.BASE_URL}logo-truong.png`}
+                  alt="Trường Đại học Lạc Hồng"
+                  style={{ height: 34, width: 'auto', display: 'block', objectFit: 'contain' }}
                 />
-              </Col>
+                <span style={{ width: 1, height: 24, backgroundColor: '#cbd5e1' }} />
+                <img
+                  src={`${import.meta.env.BASE_URL}logo-khoa.png`}
+                  alt="Khoa Công nghệ Thông tin"
+                  style={{ height: 34, width: 'auto', display: 'block', objectFit: 'contain' }}
+                />
+                <span style={{ width: 1, height: 24, backgroundColor: '#cbd5e1' }} />
+                <img
+                  src={`${import.meta.env.BASE_URL}logo-clb.png`}
+                  alt="CLB Tiếng Anh Khoa CNTT"
+                  style={{ height: 34, width: 'auto', display: 'block', objectFit: 'contain' }}
+                />
+              </a>
 
-              {/* CỘT GIỮA: CHỮ HOẠT HÌNH MẬP TRÒN */}
-              <Col xs={24} md={12} style={{ textAlign: 'center' }}>
-                <Title
-                  level={1}
+              {/* Pill Ngôn ngữ + Thể lệ + Nhúng Video */}
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  backgroundColor: '#ffffff',
+                  padding: '5px 6px 5px 12px',
+                  borderRadius: 999,
+                  border: '1.5px solid #28509e',
+                  boxShadow: '0 4px 14px rgba(15, 35, 80, 0.14)',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <Select
+                  aria-label={t('langLabel')}
+                  variant="borderless"
+                  value={currentLang}
+                  onChange={(lng) => void i18n.changeLanguage(lng)}
+                  suffixIcon={<GlobalOutlined style={{ color: '#28509e', fontSize: 15 }} />}
+                  style={{ width: 108, fontWeight: 700 }}
+                  options={[
+                    { value: 'vi', label: 'Tiếng Việt' },
+                    { value: 'en', label: 'English' },
+                  ]}
+                />
+                <span style={{ width: 1, height: 20, backgroundColor: '#cbd5e1' }} />
+                <Button
+                  type="text"
+                  icon={<LinkOutlined />}
+                  href={CONTEST_INFO.referenceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#1e293b', fontWeight: 700, padding: '4px 10px' }}
+                >
+                  {t('rulesBtn')}
+                </Button>
+                <Button
+                  type="primary"
+                  icon={<PlusOutlined />}
+                  onClick={() => setAddModalOpen(true)}
                   style={{
-                    fontFamily: "'Baloo 2', sans-serif",
-                    color: '#ffffff',
-                    margin: 0,
-                    fontSize: 'clamp(28px, 3.6vw, 44px)',
+                    backgroundColor: '#e1b441',
+                    borderColor: '#e1b441',
+                    color: '#0f172a',
                     fontWeight: 800,
-                    lineHeight: 1.15,
-                    letterSpacing: 0.5,
-                    textShadow: '3px 3px 0 #0f172a',
+                    borderRadius: 999,
+                    padding: '4px 16px',
                   }}
                 >
-                  HALL OF FAME{' '}
-                  <span style={{ color: '#e1b441' }}>&amp;</span>{' '}
-                  VIDEO SHOWCASE
-                </Title>
+                  {t('embedBtn')}
+                </Button>
+              </div>
+            </div>
+
+            {/* HÀNG CHÍNH: SPEAK UP NGHIÊNG TRÁI | HALL OF FAME & VIDEO SHOWCASE GIỮA */}
+            <Row gutter={[24, 24]} align="middle">
+              <Col xs={24} md={8} style={{ display: 'flex', justifyContent: 'center' }}>
+                <div
+                  className="speakup-tilt"
+                  style={{
+                    position: 'relative',
+                    backgroundColor: '#ffffff',
+                    borderRadius: 16,
+                    padding: '14px 20px',
+                    boxShadow: '0 10px 24px rgba(15, 35, 80, 0.22)',
+                    border: '2px solid #ffffff',
+                    display: 'inline-block',
+                  }}
+                >
+                  <img
+                    src={`${import.meta.env.BASE_URL}speak-up.png`}
+                    alt="Speak Up"
+                    style={{
+                      maxHeight: 118,
+                      width: 'auto',
+                      maxWidth: '100%',
+                      display: 'block',
+                      objectFit: 'contain',
+                    }}
+                  />
+                </div>
               </Col>
 
-              <Col xs={0} md={5} />
+              <Col xs={24} md={14} style={{ textAlign: 'center' }}>
+                <div style={{ display: 'inline-block', position: 'relative' }}>
+                  <Title
+                    level={1}
+                    className="cartoon-title-3d"
+                    style={{
+                      margin: 0,
+                      fontSize: 'clamp(30px, 4.2vw, 52px)',
+                      fontWeight: 800,
+                      lineHeight: 1.08,
+                      letterSpacing: 0.6,
+                    }}
+                  >
+                    HALL OF FAME{' '}
+                    <span className="cartoon-amp-3d">&amp;</span>
+                    <br />
+                    VIDEO SHOWCASE
+                  </Title>
+
+                  {/* Đường cong vàng dưới tiêu đề */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 420 26"
+                    style={{
+                      width: '82%',
+                      maxWidth: 420,
+                      height: 22,
+                      display: 'block',
+                      margin: '6px auto 0',
+                    }}
+                  >
+                    <path
+                      d="M12,18 Q210,2 408,18"
+                      fill="none"
+                      stroke="#e1b441"
+                      strokeWidth="9"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+              </Col>
             </Row>
           </div>
         </section>
 
         {/* NỘI DUNG CHÍNH: 4 TAB CHỦ ĐỀ */}
-        <Content style={{ padding: '24px 24px 48px' }}>
+        <Content style={{ padding: '0 24px 48px', marginTop: -22, position: 'relative', zIndex: 3 }}>
           <div style={{ maxWidth: 1160, margin: '0 auto' }}>
             <Tabs
               className="contest-tabs"
