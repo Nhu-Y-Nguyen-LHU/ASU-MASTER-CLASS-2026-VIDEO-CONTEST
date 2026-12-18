@@ -271,11 +271,28 @@ export function App() {
               </g>
             </g>
 
-            {/* Dải sóng vàng - đỏ mận - xanh ở đáy banner */}
-            <path d="M0,260 Q360,335 760,320 T1440,285 L1440,360 L0,360 Z" fill="#e1b441" />
-            <path d="M0,282 Q380,348 790,330 T1440,305 L1440,360 L0,360 Z" fill="#981f46" />
-            <path d="M0,305 Q400,358 820,340 T1440,322 L1440,360 L0,360 Z" fill="#28509e" />
-            <path d="M0,336 Q420,360 860,350 T1440,342 L1440,360 L0,360 Z" fill="#f8fafc" />
+          </svg>
+
+          {/* 3 dải sóng vàng - đỏ mận - xanh trải rộng hết màn hình desktop ở đáy */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 80"
+            preserveAspectRatio="none"
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              bottom: 0,
+              width: '100%',
+              height: 64,
+              pointerEvents: 'none',
+              zIndex: 1,
+            }}
+          >
+            <path d="M0,10 Q360,54 760,40 T1440,14 L1440,80 L0,80 Z" fill="#e1b441" />
+            <path d="M0,26 Q380,64 780,50 T1440,28 L1440,80 L0,80 Z" fill="#981f46" />
+            <path d="M0,42 Q400,72 800,60 T1440,42 L1440,80 L0,80 Z" fill="#28509e" />
+            <path d="M0,62 Q420,78 820,70 T1440,60 L1440,80 L0,80 Z" fill="#f8fafc" />
           </svg>
 
           <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 2 }}>
