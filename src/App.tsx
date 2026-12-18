@@ -458,46 +458,36 @@ export function App() {
               </div>
             </div>
 
-            {/* HÀNG CHÍNH: SPEAK UP NGHIÊNG TRÁI | HALL OF FAME & VIDEO SHOWCASE GIỮA */}
-            <Row gutter={[24, 24]} align="middle">
-              <Col xs={24} md={8} style={{ display: 'flex', justifyContent: 'center' }}>
-                <div
+            {/* HÀNG CHÍNH: SPEAK UP TRONG SUỐT NGHIÊNG TRÁI | HALL OF FAME & VIDEO SHOWCASE CỠ LỚN */}
+            <Row gutter={[20, 20]} align="middle">
+              <Col xs={24} md={7} style={{ display: 'flex', justifyContent: 'center' }}>
+                <img
+                  src={`${import.meta.env.BASE_URL}speak-up.png`}
+                  alt="Speak Up"
                   className="speakup-tilt"
                   style={{
-                    position: 'relative',
-                    backgroundColor: '#ffffff',
-                    borderRadius: 16,
-                    padding: '14px 20px',
-                    boxShadow: '0 10px 24px rgba(15, 35, 80, 0.22)',
-                    border: '2px solid #ffffff',
-                    display: 'inline-block',
+                    maxHeight: 155,
+                    width: 'auto',
+                    maxWidth: '100%',
+                    display: 'block',
+                    objectFit: 'contain',
+                    filter:
+                      'drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 2px #ffffff) drop-shadow(0 6px 0 #1e428a)',
                   }}
-                >
-                  <img
-                    src={`${import.meta.env.BASE_URL}speak-up.png`}
-                    alt="Speak Up"
-                    style={{
-                      maxHeight: 118,
-                      width: 'auto',
-                      maxWidth: '100%',
-                      display: 'block',
-                      objectFit: 'contain',
-                    }}
-                  />
-                </div>
+                />
               </Col>
 
-              <Col xs={24} md={14} style={{ textAlign: 'center' }}>
+              <Col xs={24} md={17} style={{ textAlign: 'center' }}>
                 <div style={{ display: 'inline-block', position: 'relative' }}>
                   <Title
                     level={1}
                     className="cartoon-title-3d"
                     style={{
                       margin: 0,
-                      fontSize: 'clamp(30px, 4.2vw, 52px)',
+                      fontSize: 'clamp(36px, 5.4vw, 68px)',
                       fontWeight: 800,
-                      lineHeight: 1.08,
-                      letterSpacing: 0.6,
+                      lineHeight: 1.02,
+                      letterSpacing: 0.8,
                     }}
                   >
                     HALL OF FAME{' '}
@@ -509,20 +499,20 @@ export function App() {
                   {/* Đường cong vàng dưới tiêu đề */}
                   <svg
                     aria-hidden="true"
-                    viewBox="0 0 420 26"
+                    viewBox="0 0 460 28"
                     style={{
-                      width: '82%',
-                      maxWidth: 420,
-                      height: 22,
+                      width: '86%',
+                      maxWidth: 480,
+                      height: 24,
                       display: 'block',
-                      margin: '6px auto 0',
+                      margin: '8px auto 0',
                     }}
                   >
                     <path
-                      d="M12,18 Q210,2 408,18"
+                      d="M14,20 Q230,2 446,20"
                       fill="none"
                       stroke="#e1b441"
-                      strokeWidth="9"
+                      strokeWidth="10"
                       strokeLinecap="round"
                     />
                   </svg>
