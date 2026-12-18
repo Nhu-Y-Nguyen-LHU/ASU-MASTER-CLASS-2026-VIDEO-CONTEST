@@ -23,7 +23,6 @@ import {
   PlusOutlined,
   RightCircleFilled,
   SearchOutlined,
-  TrophyOutlined,
 } from '@ant-design/icons';
 import {
   CONTEST_INFO,
@@ -34,6 +33,7 @@ import {
   type VideoRank,
 } from './data/contestData';
 import { VideoCard } from './components/VideoCard';
+import { Top3Podium } from './components/Top3Podium';
 import { AddVideoModal } from './components/AddVideoModal';
 import { VideoTheaterModal } from './components/VideoTheaterModal';
 
@@ -155,45 +155,15 @@ export function App() {
       ),
       children: (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
-          {/* KHỐI 1: VINH DANH TOP 3 TRÊN 1 MÀN HÌNH (BỤC 2 - 1 - 3) */}
+          {/* KHỐI 1: SÂN KHẤU VINH DANH TOP 3 HALL OF FAME */}
           <section aria-label={`${t('top3Title')} - ${themeTitle}`}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
-                paddingBottom: 6,
-                marginBottom: 16,
-                borderBottom: '2px solid #e1b441',
-              }}
-            >
-              <Space size={8} align="center">
-                <TrophyOutlined style={{ fontSize: 19, color: '#e1b441' }} />
-                <Title level={4} style={{ margin: 0, color: '#28509e', fontWeight: 800 }}>
-                  {t('top3Title')}
-                </Title>
-              </Space>
-              <Text type="secondary" style={{ fontSize: 13 }}>
-                {theme.period}
-              </Text>
-            </div>
-
             {top3Videos.length > 0 ? (
-              <Row gutter={[18, 18]} align="stretch">
-                {top3Videos.map((video) => (
-                  <Col key={video.id} xs={24} md={8}>
-                    <VideoCard
-                      video={video}
-                      isPlaying={playingVideoId === video.id}
-                      onPlay={setPlayingVideoId}
-                      isCustom={customIds.has(video.id)}
-                      onExpand={handleOpenTheater}
-                      onDelete={handleDeleteCustomVideo}
-                    />
-                  </Col>
-                ))}
-              </Row>
+              <Top3Podium
+                videos={top3Videos}
+                playingVideoId={playingVideoId}
+                onPlay={setPlayingVideoId}
+                onExpand={handleOpenTheater}
+              />
             ) : (
               <Empty description={t('emptyTop3')} />
             )}
