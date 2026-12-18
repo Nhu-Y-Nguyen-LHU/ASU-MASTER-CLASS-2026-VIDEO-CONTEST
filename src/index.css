@@ -25,7 +25,7 @@ h1, h2, h3, h4, h5, .ant-typography h1, .ant-typography h2, .ant-typography h3, 
 
 /* Tactile Architectural Tabs */
 .contest-tabs .ant-tabs-nav {
-  margin-bottom: 16px !important;
+  margin-bottom: 10px !important;
   background-color: transparent;
   padding: 0;
 }
@@ -56,12 +56,13 @@ h1, h2, h3, h4, h5, .ant-typography h1, .ant-typography h2, .ant-typography h3, 
 }
 
 .contest-tabs .ant-tabs-tab {
-  flex: 1 1 220px;
+  flex: 1 1 200px;
   justify-content: center;
   margin: 0 !important;
   border-radius: 999px !important;
-  padding: 10px 16px !important;
+  padding: 7px 14px !important;
   font-weight: 700 !important;
+  font-size: 13.5px !important;
   color: #1e293b !important;
   background-color: #ffffff !important;
   border: 2px solid #28509e !important;
@@ -277,6 +278,45 @@ h1, h2, h3, h4, h5, .ant-typography h1, .ant-typography h2, .ant-typography h3, 
     0 10px 0 #102654,
     0 13px 0 #0b1b3d,
     0 18px 28px rgba(11, 27, 61, 0.5);
+}
+
+@keyframes podiumGlowGold {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(225, 180, 65, 0.75), 0 6px 0 #b8860b;
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(255, 232, 140, 0.95), 0 6px 0 #b8860b;
+  }
+}
+
+@keyframes podiumGlowBlue {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.55), 0 5px 0 #475569;
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(255, 255, 255, 0.85), 0 5px 0 #475569;
+  }
+}
+
+@keyframes podiumGlowBronze {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.5), 0 5px 0 #981f46;
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.8), 0 5px 0 #981f46;
+  }
+}
+
+.podium-glow-top1 {
+  animation: podiumGlowGold 2.4s ease-in-out infinite;
+}
+
+.podium-glow-top2 {
+  animation: podiumGlowBlue 2.8s ease-in-out infinite;
+}
+
+.podium-glow-top3 {
+  animation: podiumGlowBronze 2.8s ease-in-out infinite;
 }
 
 .cartoon-amp-3d {

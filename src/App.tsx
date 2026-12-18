@@ -154,7 +154,7 @@ export function App() {
         </Space>
       ),
       children: (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
           {/* KHỐI 1: SÂN KHẤU VINH DANH TOP 3 HALL OF FAME */}
           <section aria-label={`${t('top3Title')} - ${themeTitle}`}>
             {top3Videos.length > 0 ? (
@@ -238,14 +238,14 @@ export function App() {
     >
       {contextHolder}
       <Layout style={{ minHeight: '100vh', backgroundColor: '#f8fafc' }}>
-        {/* UNIFIED SKY-BLUE HERO HEADER (NHƯ ẢNH MẪU) */}
+        {/* UNIFIED SKY-BLUE HERO HEADER (GỌN VỪA 1 MÀN HÌNH) */}
         <section
           aria-label="Header vinh danh cuộc thi"
           style={{
             position: 'relative',
             overflow: 'hidden',
             backgroundColor: '#5cb3f6',
-            padding: '18px 24px 68px',
+            padding: '12px 24px 44px',
           }}
         >
           {/* Mây trắng & dải cuộn phim chéo + dải sóng vàng/đỏ/xanh */}
@@ -335,7 +335,7 @@ export function App() {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: 12,
-                marginBottom: 24,
+                marginBottom: 10,
               }}
             >
               {/* Pill 3 Logo */}
@@ -429,7 +429,7 @@ export function App() {
             </div>
 
             {/* HÀNG CHÍNH: SPEAK UP ĐỘNG NỔI BẬT | HALL OF FAME & VIDEO SHOWCASE 3D ĐỘNG */}
-            <Row gutter={[20, 20]} align="middle">
+            <Row gutter={[16, 12]} align="middle">
               <Col xs={24} md={7} style={{ display: 'flex', justifyContent: 'center' }}>
                 <div style={{ position: 'relative', display: 'inline-block' }}>
                   <img
@@ -437,23 +437,22 @@ export function App() {
                     alt="Speak Up"
                     className="speakup-tilt"
                     style={{
-                      maxHeight: 175,
+                      maxHeight: 112,
                       width: 'auto',
                       maxWidth: '100%',
                       display: 'block',
                       objectFit: 'contain',
                       filter:
-                        'drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 3px #ffffff) drop-shadow(0 8px 0 #1e428a)',
+                        'drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 3px #ffffff) drop-shadow(0 6px 0 #1e428a)',
                     }}
                   />
-                  {/* Tia sáng vàng nhấp nháy bên cạnh Speak Up */}
                   <svg
                     aria-hidden="true"
                     className="burst-pulse"
-                    width="36"
-                    height="36"
+                    width="30"
+                    height="30"
                     viewBox="0 0 36 36"
-                    style={{ position: 'absolute', top: -8, right: -12, pointerEvents: 'none' }}
+                    style={{ position: 'absolute', top: -6, right: -10, pointerEvents: 'none' }}
                   >
                     <path d="M6,26 L16,10" stroke="#e1b441" strokeWidth="4" strokeLinecap="round" />
                     <path d="M14,30 L28,18" stroke="#e1b441" strokeWidth="4" strokeLinecap="round" />
@@ -464,14 +463,13 @@ export function App() {
 
               <Col xs={24} md={17} style={{ textAlign: 'center' }}>
                 <div className="hall-float" style={{ display: 'inline-block', position: 'relative' }}>
-                  {/* Tia sáng vàng nhấp nháy cạnh chữ HALL OF FAME */}
                   <svg
                     aria-hidden="true"
                     className="burst-pulse"
-                    width="44"
-                    height="44"
+                    width="36"
+                    height="36"
                     viewBox="0 0 44 44"
-                    style={{ position: 'absolute', top: -10, right: -26, pointerEvents: 'none' }}
+                    style={{ position: 'absolute', top: -8, right: -20, pointerEvents: 'none' }}
                   >
                     <path d="M8,30 L22,10" stroke="#e1b441" strokeWidth="5" strokeLinecap="round" />
                     <path d="M16,36 L36,22" stroke="#e1b441" strokeWidth="5" strokeLinecap="round" />
@@ -483,10 +481,10 @@ export function App() {
                     className="cartoon-title-3d"
                     style={{
                       margin: 0,
-                      fontSize: 'clamp(40px, 5.8vw, 74px)',
+                      fontSize: 'clamp(28px, 4.2vw, 50px)',
                       fontWeight: 800,
                       lineHeight: 1.02,
-                      letterSpacing: 0.8,
+                      letterSpacing: 0.6,
                     }}
                   >
                     HALL OF FAME{' '}
@@ -495,16 +493,15 @@ export function App() {
                     VIDEO SHOWCASE
                   </Title>
 
-                  {/* Đường cong vàng dưới tiêu đề */}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 460 28"
                     style={{
-                      width: '88%',
-                      maxWidth: 500,
-                      height: 24,
+                      width: '84%',
+                      maxWidth: 400,
+                      height: 16,
                       display: 'block',
-                      margin: '8px auto 0',
+                      margin: '4px auto 0',
                     }}
                   >
                     <path
