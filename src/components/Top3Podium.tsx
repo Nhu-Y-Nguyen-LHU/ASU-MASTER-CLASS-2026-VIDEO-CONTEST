@@ -114,7 +114,7 @@ const PodiumCrest: React.FC<{ rank: TopRank }> = ({ rank }) => {
         zIndex: 4,
       }}
     >
-      {/* Huy chương Cúp tròn nổi bật trên đỉnh */}
+      {/* Huy chương Cúp tròn nổi bật trên đỉnh (không bị đè) */}
       <div
         style={{
           width: medallionSize,
@@ -123,13 +123,13 @@ const PodiumCrest: React.FC<{ rank: TopRank }> = ({ rank }) => {
           backgroundColor: cfg.medallionBg,
           color: cfg.medallionIconColor,
           border: '3px solid #0f172a',
-          boxShadow: '0 4px 0 #0f172a',
+          boxShadow: '0 3px 0 #0f172a',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          marginBottom: -10,
+          marginBottom: 5,
           position: 'relative',
-          zIndex: 2,
+          zIndex: 5,
         }}
       >
         {cfg.mainIcon}

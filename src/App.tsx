@@ -321,16 +321,8 @@ export function App() {
               gap: 14,
             }}
           >
-            {/* KHỐI HEADER NỔI BẬT RIÊNG BIỆT */}
-            <div
-              style={{
-                backgroundColor: 'rgba(40, 80, 158, 0.22)',
-                border: '2px solid rgba(255, 255, 255, 0.55)',
-                borderRadius: 18,
-                padding: '8px 16px 10px',
-                boxShadow: '0 6px 20px rgba(15, 35, 80, 0.14)',
-              }}
-            >
+            {/* KHỐI HEADER TỰ DO KHÔNG KHUNG BO */}
+            <div style={{ padding: '4px 0 6px' }}>
               {/* HÀNG TRÊN: 2 VIÊN THUỐC TRẮNG NỔI */}
               <div
                 style={{
