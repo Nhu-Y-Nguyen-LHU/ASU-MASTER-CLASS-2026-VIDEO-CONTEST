@@ -22,47 +22,63 @@ const PODIUM_THEME: Record<
   TopRank,
   {
     label: string;
+    numeral: string;
     frameColor: string;
     glowClass: string;
     ribbonColor: string;
-    starColor: string;
+    cupColor: string;
+    cupHighlight: string;
     wreathColor: string;
     pedestalTop: string;
     pedestalBody: string;
+    plaqueBg: string;
+    plaqueText: string;
     isCenter: boolean;
   }
 > = {
   top1: {
     label: 'TOP 1',
+    numeral: '1',
     frameColor: '#e1b441',
     glowClass: 'podium-glow-top1',
     ribbonColor: '#e1b441',
-    starColor: '#e1b441',
+    cupColor: '#e1b441',
+    cupHighlight: '#ffffff',
     wreathColor: '#e1b441',
-    pedestalTop: '#f5d26b',
+    pedestalTop: '#ffffff',
     pedestalBody: '#e1b441',
+    plaqueBg: '#28509e',
+    plaqueText: '#e1b441',
     isCenter: true,
   },
   top2: {
     label: 'TOP 2',
-    frameColor: '#94a3b8',
+    numeral: '2',
+    frameColor: '#28509e',
     glowClass: 'podium-glow-top2',
     ribbonColor: '#28509e',
-    starColor: '#e2e8f0',
-    wreathColor: '#cbd5e1',
-    pedestalTop: '#cbd5e1',
-    pedestalBody: '#64748b',
+    cupColor: '#ffffff',
+    cupHighlight: '#e1b441',
+    wreathColor: '#ffffff',
+    pedestalTop: '#ffffff',
+    pedestalBody: '#28509e',
+    plaqueBg: '#ffffff',
+    plaqueText: '#28509e',
     isCenter: false,
   },
   top3: {
     label: 'TOP 3',
-    frameColor: '#d97706',
+    numeral: '3',
+    frameColor: '#981f46',
     glowClass: 'podium-glow-top3',
     ribbonColor: '#981f46',
-    starColor: '#fbbf24',
-    wreathColor: '#f59e0b',
-    pedestalTop: '#fbbf24',
-    pedestalBody: '#b45309',
+    cupColor: '#e1b441',
+    cupHighlight: '#ffffff',
+    wreathColor: '#e1b441',
+    pedestalTop: '#e1b441',
+    pedestalBody: '#981f46',
+    plaqueBg: '#e1b441',
+    plaqueText: '#981f46',
     isCenter: false,
   },
 };
@@ -75,57 +91,105 @@ const PodiumCrest: React.FC<{ rank: TopRank }> = ({ rank }) => {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        marginBottom: -10,
+        marginBottom: -14,
         position: 'relative',
         zIndex: 3,
       }}
     >
       <svg
-        width={cfg.isCenter ? 176 : 150}
-        height={cfg.isCenter ? 52 : 44}
-        viewBox="0 0 210 68"
+        width={cfg.isCenter ? 228 : 194}
+        height={cfg.isCenter ? 84 : 72}
+        viewBox="0 0 228 84"
         fill="none"
       >
+        {/* Vòng nguyệt quế vinh danh hai bên */}
         <path
-          d="M52,58 C34,52 24,36 28,18 C36,24 44,34 48,46"
+          d="M54,70 C34,62 24,44 28,24 C36,30 44,40 48,54"
           stroke={cfg.wreathColor}
           strokeWidth="5"
           strokeLinecap="round"
         />
-        <ellipse cx="32" cy="30" rx="6" ry="3.5" transform="rotate(-35 32 30)" fill={cfg.wreathColor} />
-        <ellipse cx="38" cy="42" rx="6" ry="3.5" transform="rotate(-20 38 42)" fill={cfg.wreathColor} />
-        <ellipse cx="29" cy="20" rx="5.5" ry="3" transform="rotate(-50 29 20)" fill={cfg.wreathColor} />
+        <ellipse cx="32" cy="38" rx="6.5" ry="3.5" transform="rotate(-35 32 38)" fill={cfg.wreathColor} />
+        <ellipse cx="38" cy="52" rx="6.5" ry="3.5" transform="rotate(-20 38 52)" fill={cfg.wreathColor} />
+        <ellipse cx="30" cy="26" rx="5.5" ry="3" transform="rotate(-50 30 26)" fill={cfg.wreathColor} />
 
         <path
-          d="M158,58 C176,52 186,36 182,18 C174,24 166,34 162,46"
+          d="M174,70 C194,62 204,44 200,24 C192,30 184,40 180,54"
           stroke={cfg.wreathColor}
           strokeWidth="5"
           strokeLinecap="round"
         />
-        <ellipse cx="178" cy="30" rx="6" ry="3.5" transform="rotate(35 178 30)" fill={cfg.wreathColor} />
-        <ellipse cx="172" cy="42" rx="6" ry="3.5" transform="rotate(20 172 42)" fill={cfg.wreathColor} />
-        <ellipse cx="181" cy="20" rx="5.5" ry="3" transform="rotate(50 181 20)" fill={cfg.wreathColor} />
+        <ellipse cx="196" cy="38" rx="6.5" ry="3.5" transform="rotate(35 196 38)" fill={cfg.wreathColor} />
+        <ellipse cx="190" cy="52" rx="6.5" ry="3.5" transform="rotate(20 190 52)" fill={cfg.wreathColor} />
+        <ellipse cx="198" cy="26" rx="5.5" ry="3" transform="rotate(50 198 26)" fill={cfg.wreathColor} />
 
-        <polygon
-          points="105,2 111,15 125,17 115,26 117,40 105,33 93,40 95,26 85,17 99,15"
-          fill={cfg.starColor}
-          stroke="#0f172a"
-          strokeWidth="2"
-        />
+        {/* Tia sáng lấp lánh cho Top 1 */}
+        {cfg.isCenter && (
+          <g fill="#ffffff">
+            <polygon points="72,18 74,23 79,25 74,27 72,32 70,27 65,25 70,23" />
+            <polygon points="156,16 158,21 163,23 158,25 156,30 154,25 149,23 154,21" />
+          </g>
+        )}
 
+        {/* Vương miện nhỏ trên đỉnh Cúp Top 1 */}
+        {cfg.isCenter && (
+          <polygon
+            points="100,11 98,2 106,7 114,1 122,7 130,2 128,11"
+            fill="#e1b441"
+            stroke="#0f172a"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        )}
+
+        {/* Cúp vô địch biểu tượng lớn */}
+        <g stroke="#0f172a" strokeWidth="2.2" strokeLinejoin="round">
+          <path d="M93,17 C81,17 81,34 95,34" fill="none" stroke={cfg.cupColor} strokeWidth="4" />
+          <path d="M135,17 C147,17 147,34 133,34" fill="none" stroke={cfg.cupColor} strokeWidth="4" />
+          <path
+            d="M94,13 L134,13 L129,36 C126,44 102,44 99,36 Z"
+            fill={cfg.cupColor}
+          />
+          {/* Ánh sáng bóng trên thân cúp */}
+          <path
+            d="M100,17 L105,17 L103,33 L99,33 Z"
+            fill={cfg.cupHighlight}
+            stroke="none"
+            opacity="0.7"
+          />
+          {/* Số thứ hạng khắc trên cúp */}
+          <text
+            x="114"
+            y="32"
+            textAnchor="middle"
+            fill="#0f172a"
+            stroke="none"
+            style={{
+              fontFamily: "'Baloo 2', sans-serif",
+              fontWeight: 900,
+              fontSize: 15,
+            }}
+          >
+            {cfg.numeral}
+          </text>
+          <rect x="110" y="42" width="8" height="9" fill={cfg.cupColor} />
+          <rect x="100" y="49" width="28" height="6" rx="2.5" fill={cfg.cupColor} />
+        </g>
+
+        {/* Dải ruy-băng cong */}
         <path
-          d="M44,44 Q105,26 166,44 L158,64 Q105,48 52,64 Z"
+          d="M46,56 Q114,38 182,56 L173,78 Q114,62 55,78 Z"
           fill={cfg.ribbonColor}
           stroke="#0f172a"
           strokeWidth="2.5"
         />
         <text
-          x="105"
-          y="53"
+          x="114"
+          y="67"
           textAnchor="middle"
           fill="#ffffff"
           stroke="#0f172a"
-          strokeWidth="3.5"
+          strokeWidth="3.8"
           paintOrder="stroke fill"
           style={{
             fontFamily: "'Baloo 2', sans-serif",
@@ -144,10 +208,10 @@ const PodiumCrest: React.FC<{ rank: TopRank }> = ({ rank }) => {
 const PodiumPedestal: React.FC<{ rank: TopRank }> = ({ rank }) => {
   const cfg = PODIUM_THEME[rank];
   return (
-    <div style={{ width: '90%', margin: '-3px auto 0', position: 'relative', zIndex: 1 }}>
+    <div style={{ width: '92%', margin: '-3px auto 0', position: 'relative', zIndex: 1 }}>
       <div
         style={{
-          height: 8,
+          height: 9,
           backgroundColor: cfg.pedestalTop,
           borderRadius: '50% 50% 0 0',
           border: '2px solid #0f172a',
@@ -156,20 +220,34 @@ const PodiumPedestal: React.FC<{ rank: TopRank }> = ({ rank }) => {
       />
       <div
         style={{
-          height: cfg.isCenter ? 18 : 13,
+          height: cfg.isCenter ? 26 : 18,
           backgroundColor: cfg.pedestalBody,
           borderLeft: '2px solid #0f172a',
           borderRight: '2px solid #0f172a',
-          borderBottom: '2.5px solid #0f172a',
-          borderRadius: '0 0 14px 14px',
+          borderBottom: '3px solid #0f172a',
+          borderRadius: '0 0 16px 16px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-evenly',
         }}
       >
-        <span style={{ width: 5, height: 5, borderRadius: '50%', backgroundColor: '#ffffff' }} />
-        <span style={{ width: 5, height: 5, borderRadius: '50%', backgroundColor: '#ffffff' }} />
-        <span style={{ width: 5, height: 5, borderRadius: '50%', backgroundColor: '#ffffff' }} />
+        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#ffffff' }} />
+        <span
+          style={{
+            backgroundColor: cfg.plaqueBg,
+            color: cfg.plaqueText,
+            border: '1.5px solid #0f172a',
+            borderRadius: 999,
+            padding: '0 10px',
+            fontFamily: "'Baloo 2', sans-serif",
+            fontWeight: 900,
+            fontSize: 11,
+            lineHeight: '16px',
+          }}
+        >
+          #{cfg.numeral}
+        </span>
+        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#ffffff' }} />
       </div>
     </div>
   );
@@ -189,15 +267,14 @@ export const Top3Podium: React.FC<Top3PodiumProps> = ({
   );
 
   return (
-    <div style={{ position: 'relative', paddingTop: 4 }}>
-      {/* Bục 3 cột: Top 2 - Top 1 - Top 3 */}
+    <div style={{ position: 'relative', paddingTop: 10 }}>
       <div
         style={{
           position: 'relative',
           zIndex: 2,
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-          gap: 14,
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: 20,
           alignItems: 'end',
         }}
       >
@@ -215,33 +292,33 @@ export const Top3Podium: React.FC<Top3PodiumProps> = ({
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                transform: cfg.isCenter ? 'translateY(-4px)' : undefined,
+                transform: cfg.isCenter ? 'translateY(-10px) scale(1.03)' : undefined,
               }}
             >
               <PodiumCrest rank={rank} />
 
-              {/* Khung Video sáng nổi */}
+              {/* Khung Video màu thương hiệu rộng & nổi bật */}
               <div
                 className={cfg.glowClass}
                 style={{
                   width: '100%',
                   backgroundColor: cfg.frameColor,
-                  border: '2.5px solid #0f172a',
-                  borderRadius: 14,
-                  padding: cfg.isCenter ? 6 : 5,
+                  border: '3px solid #0f172a',
+                  borderRadius: 16,
+                  padding: cfg.isCenter ? 8 : 7,
                   position: 'relative',
                   zIndex: 2,
                 }}
               >
                 <div
                   style={{
-                    borderRadius: 9,
+                    borderRadius: 10,
                     overflow: 'hidden',
                     border: '2px solid #0f172a',
                     backgroundColor: '#0f172a',
                   }}
                 >
-                  <div style={{ position: 'relative', width: '100%', paddingTop: '50%' }}>
+                  <div style={{ position: 'relative', width: '100%', paddingTop: '53%' }}>
                     {videoId ? (
                       isPlaying ? (
                         <iframe
@@ -296,12 +373,12 @@ export const Top3Podium: React.FC<Top3PodiumProps> = ({
                           >
                             <PlayCircleFilled
                               style={{
-                                fontSize: cfg.isCenter ? 42 : 36,
+                                fontSize: cfg.isCenter ? 46 : 40,
                                 color: '#28509e',
                                 backgroundColor: '#ffffff',
                                 borderRadius: '50%',
                                 border: '3px solid #ffffff',
-                                boxShadow: '0 0 14px rgba(255,255,255,0.8)',
+                                boxShadow: '0 0 16px rgba(255,255,255,0.85)',
                               }}
                             />
                           </span>
@@ -328,20 +405,20 @@ export const Top3Podium: React.FC<Top3PodiumProps> = ({
                   <div
                     style={{
                       backgroundColor: '#163670',
-                      padding: '6px 9px',
+                      padding: '8px 10px',
                       display: 'flex',
                       alignItems: 'center',
-                      gap: 7,
+                      gap: 8,
                     }}
                   >
-                    <TrophyFilled style={{ fontSize: 18, color: '#e1b441', flexShrink: 0 }} />
+                    <TrophyFilled style={{ fontSize: 19, color: '#e1b441', flexShrink: 0 }} />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div
                         style={{
                           color: '#ffffff',
                           fontWeight: 800,
-                          fontSize: 13,
-                          lineHeight: 1.22,
+                          fontSize: cfg.isCenter ? 14 : 13.5,
+                          lineHeight: 1.25,
                           whiteSpace: 'nowrap',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
@@ -350,7 +427,7 @@ export const Top3Podium: React.FC<Top3PodiumProps> = ({
                       >
                         {video.title}
                       </div>
-                      <div style={{ color: '#e1b441', fontWeight: 700, fontSize: 11 }}>
+                      <div style={{ color: '#e1b441', fontWeight: 700, fontSize: 11.5 }}>
                         {classLabel}
                       </div>
                     </div>

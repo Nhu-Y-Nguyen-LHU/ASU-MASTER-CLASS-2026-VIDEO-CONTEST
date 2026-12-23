@@ -295,8 +295,18 @@ export function App() {
             <path d="M0,104 C480,162 1020,154 1440,98 L1440,160 L0,160 Z" fill="#f8fafc" />
           </svg>
 
-          <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 2 }}>
-            {/* HÀNG TRÊN: 2 VIÊN THUỐC TRẮNG NỔI (3 LOGO TRÁI | NGÔN NGỮ + THỂ LỆ + NHÚNG VIDEO PHẢI) */}
+          <div style={{ maxWidth: 1260, margin: '0 auto', position: 'relative', zIndex: 2 }}>
+            {/* KHỐI HEADER NỔI BẬT RIÊNG BIỆT */}
+            <div
+              style={{
+                backgroundColor: 'rgba(40, 80, 158, 0.24)',
+                border: '2px solid rgba(255, 255, 255, 0.55)',
+                borderRadius: 22,
+                padding: '12px 20px 16px',
+                boxShadow: '0 8px 24px rgba(15, 35, 80, 0.14)',
+              }}
+            >
+              {/* HÀNG TRÊN: 2 VIÊN THUỐC TRẮNG NỔI (3 LOGO TRÁI | NGÔN NGỮ + THỂ LỆ + NHÚNG VIDEO PHẢI) */}
             <div
               style={{
                 display: 'flex',
@@ -484,8 +494,9 @@ export function App() {
                 </div>
               </Col>
             </Row>
-            {/* TABS & TOP 3 PODIUM LIỀN MẠCH TRÊN CÙNG SÂN KHẤU XANH */}
-            <div style={{ marginTop: 14 }}>
+            </div>
+            {/* TABS & TOP 3 PODIUM ĐƯỢC NHÍCH XUỐNG THOÁNG RỘNG */}
+            <div style={{ marginTop: 22 }}>
               <Tabs
                 className="contest-tabs"
                 activeKey={activeTheme}
@@ -504,7 +515,7 @@ export function App() {
 
         {/* KHỐI VIDEO THAM DỰ PHÍA DƯỚI */}
         <Content style={{ padding: '24px 24px 48px', position: 'relative', zIndex: 2 }}>
-          <div style={{ maxWidth: 1160, margin: '0 auto' }}>
+          <div style={{ maxWidth: 1260, margin: '0 auto' }}>
             <section aria-label={`${t('otherVideosTitle')} - ${t(`themes.${activeThemeObj.id}.title`)}`}>
               <div
                 style={{
