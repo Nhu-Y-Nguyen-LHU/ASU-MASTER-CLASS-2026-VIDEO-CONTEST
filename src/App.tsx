@@ -199,14 +199,17 @@ export function App() {
     >
       {contextHolder}
       <Layout style={{ minHeight: '100vh', backgroundColor: '#f8fafc' }}>
-        {/* UNIFIED SKY-BLUE HERO + TABS + TOP 3 (GỌN TRONG 1 MÀN HÌNH) */}
+        {/* UNIFIED SKY-BLUE HERO + TABS + TOP 3 (ĐẦY VỪA KHÍT 1 MÀN HÌNH) */}
         <section
           aria-label="Header vinh danh cuộc thi"
           style={{
             position: 'relative',
             overflow: 'hidden',
             backgroundColor: '#5cb3f6',
-            padding: '10px 20px 68px',
+            minHeight: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            padding: '14px 20px 92px',
           }}
         >
           {/* Mây trắng & dải cuộn phim chéo + dải sóng vàng/đỏ/xanh */}
@@ -293,7 +296,7 @@ export function App() {
               right: 0,
               bottom: 0,
               width: '100%',
-              height: 76,
+              height: 88,
               pointerEvents: 'none',
               zIndex: 1,
             }}
@@ -304,7 +307,20 @@ export function App() {
             <path d="M0,58 C480,84 1020,80 1440,56 L1440,84 L0,84 Z" fill="#f8fafc" />
           </svg>
 
-          <div style={{ maxWidth: 1260, margin: '0 auto', position: 'relative', zIndex: 2 }}>
+          <div
+            style={{
+              maxWidth: 1260,
+              width: '100%',
+              margin: '0 auto',
+              position: 'relative',
+              zIndex: 2,
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-evenly',
+              gap: 14,
+            }}
+          >
             {/* KHỐI HEADER NỔI BẬT RIÊNG BIỆT */}
             <div
               style={{
@@ -438,7 +454,7 @@ export function App() {
                       alt="Speak Up"
                       className="speakup-tilt"
                       style={{
-                        maxHeight: 88,
+                        maxHeight: 112,
                         width: 'auto',
                         maxWidth: '100%',
                         display: 'block',
@@ -457,7 +473,7 @@ export function App() {
                       className="cartoon-title-3d"
                       style={{
                         margin: 0,
-                        fontSize: 'clamp(24px, 3.3vw, 40px)',
+                        fontSize: 'clamp(28px, 3.8vw, 48px)',
                         fontWeight: 800,
                         lineHeight: 1.02,
                         letterSpacing: 0.5,
