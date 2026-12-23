@@ -1,14 +1,8 @@
 import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Card, Tooltip, Typography } from 'antd';
-import {
-  CrownFilled,
-  DeleteOutlined,
-  ExpandOutlined,
-  PlayCircleFilled,
-  TrophyFilled,
-} from '@ant-design/icons';
-import type { ContestVideo, VideoRank } from '../data/contestData';
+import { GraduationCap, Maximize2, Play, Trash2 } from 'lucide-react';
+import type { ContestVideo } from '../data/contestData';
 import {
   extractYouTubeId,
   getYouTubeEmbedUrl,
@@ -27,55 +21,6 @@ interface VideoCardProps {
   isCustom?: boolean;
 }
 
-const PODIUM_CONFIG: Record<
-  Exclude<VideoRank, 'participant'>,
-  {
-    headerBg: string;
-    headerText: string;
-    cardBg: string;
-    titleColor: string;
-    classColor: string;
-    borderColor: string;
-    shadowColor: string;
-    cupColor: string;
-    icon: React.ReactNode;
-  }
-> = {
-  top1: {
-    headerBg: '#e1b441',
-    headerText: '#0f172a',
-    cardBg: '#28509e',
-    titleColor: '#ffffff',
-    classColor: '#e1b441',
-    borderColor: '#e1b441',
-    shadowColor: '#e1b441',
-    cupColor: '#0f172a',
-    icon: <CrownFilled style={{ fontSize: 18 }} />,
-  },
-  top2: {
-    headerBg: '#28509e',
-    headerText: '#ffffff',
-    cardBg: '#ffffff',
-    titleColor: '#0f172a',
-    classColor: '#28509e',
-    borderColor: '#0f172a',
-    shadowColor: '#28509e',
-    cupColor: '#e1b441',
-    icon: <TrophyFilled style={{ fontSize: 17 }} />,
-  },
-  top3: {
-    headerBg: '#981f46',
-    headerText: '#ffffff',
-    cardBg: '#ffffff',
-    titleColor: '#0f172a',
-    classColor: '#981f46',
-    borderColor: '#0f172a',
-    shadowColor: '#981f46',
-    cupColor: '#e1b441',
-    icon: <TrophyFilled style={{ fontSize: 17 }} />,
-  },
-};
-
 export const VideoCard: React.FC<VideoCardProps> = ({
   video,
   indexLabel,
@@ -87,10 +32,6 @@ export const VideoCard: React.FC<VideoCardProps> = ({
 }) => {
   const { t } = useTranslation();
   const videoId = extractYouTubeId(video.youtubeUrl);
-  const isTop3 = video.rank !== 'participant';
-  const podium = isTop3
-    ? PODIUM_CONFIG[video.rank as Exclude<VideoRank, 'participant'>]
-    : null;
   const classLabel = video.className || 'LHU';
 
   const mediaElement = (
@@ -158,16 +99,21 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                 backgroundColor: 'rgba(15, 23, 42, 0.18)',
               }}
             >
-              <PlayCircleFilled
+              <span
                 style={{
-                  fontSize: 40,
-                  color: '#28509e',
-                  backgroundColor: '#ffffff',
+                  width: 44,
+                  height: 44,
                   borderRadius: '50%',
-                  border: '3px solid #ffffff',
-                  boxShadow: '0 0 14px rgba(255,255,255,0.8)',
+                  backgroundColor: '#ffffff',
+                  border: '2.5px solid #28509e',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: '0 0 14px rgba(255,255,255,0.85)',
                 }}
-              />
+              >
+                <Play size={20} fill="#28509e" color="#28509e" style={{ marginLeft: 2 }} />
+              </span>
             </span>
           </button>
         )
@@ -191,88 +137,6 @@ export const VideoCard: React.FC<VideoCardProps> = ({
     </div>
   );
 
-  // TOP 1, TOP 2, TOP 3 PODIUM CARDS
-  if (podium) {
-    const isTop1 = video.rank === 'top1';
-    return (
-      <Card
-        styles={{ body: { padding: 0, display: 'flex', flexDirection: 'column', flex: 1 } }}
-        style={{
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          backgroundColor: podium.cardBg,
-          border: `2px solid ${podium.borderColor}`,
-          boxShadow: `5px 5px 0 ${podium.shadowColor}`,
-          borderRadius: 12,
-          overflow: 'hidden',
-          transform: isTop1 ? 'translateY(-6px)' : undefined,
-        }}
-      >
-        {/* Thanh Cúp vinh danh nổi bật */}
-        <div
-          style={{
-            backgroundColor: podium.headerBg,
-            color: podium.headerText,
-            padding: '7px 12px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            borderBottom: '2px solid #0f172a',
-          }}
-        >
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 7,
-              fontWeight: 800,
-              fontSize: 13.5,
-            }}
-          >
-            <span style={{ color: podium.cupColor, display: 'inline-flex' }}>
-              {podium.icon}
-            </span>
-            {t(`ranks.${video.rank}`)}
-          </span>
-
-          <Tooltip title={t('expand')}>
-            <Button
-              type="text"
-              size="small"
-              icon={<ExpandOutlined />}
-              onClick={() => onExpand?.(video)}
-              style={{ color: podium.headerText }}
-            />
-          </Tooltip>
-        </div>
-
-        {mediaElement}
-
-        {/* Chỉ giữ Tên video & Tên lớp */}
-        <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <Title
-            level={5}
-            ellipsis={{ rows: 2 }}
-            style={{
-              margin: 0,
-              color: podium.titleColor,
-              fontWeight: 800,
-              fontSize: 14.5,
-              lineHeight: 1.32,
-            }}
-          >
-            {video.title}
-          </Title>
-          <Text style={{ color: podium.classColor, fontWeight: 700, fontSize: 12.5 }}>
-            {classLabel}
-          </Text>
-        </div>
-      </Card>
-    );
-  }
-
-  // PARTICIPATING VIDEOS: CHỈ TÊN VIDEO & TÊN LỚP
   return (
     <Card
       className="film-card"
@@ -296,9 +160,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({
               <Button
                 type="text"
                 size="small"
-                icon={<ExpandOutlined />}
+                icon={<Maximize2 size={15} color="#28509e" />}
                 onClick={() => onExpand?.(video)}
-                style={{ color: '#28509e' }}
+                style={{ display: 'inline-flex', alignItems: 'center' }}
               />
             </Tooltip>
             {isCustom && onDelete && (
@@ -307,17 +171,30 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                   type="text"
                   size="small"
                   danger
-                  icon={<DeleteOutlined />}
+                  icon={<Trash2 size={15} />}
                   onClick={() => onDelete(video.id)}
+                  style={{ display: 'inline-flex', alignItems: 'center' }}
                 />
               </Tooltip>
             )}
           </div>
         </div>
 
-        <Text style={{ color: '#28509e', fontWeight: 700, fontSize: 12.5 }}>
-          {indexLabel ? `${indexLabel} • ` : ''}
-          {classLabel}
+        <Text
+          style={{
+            color: '#28509e',
+            fontWeight: 700,
+            fontSize: 12.5,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 5,
+          }}
+        >
+          <GraduationCap size={14} />
+          <span>
+            {indexLabel ? `${indexLabel} • ` : ''}
+            {classLabel}
+          </span>
         </Text>
       </div>
     </Card>
